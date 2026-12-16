@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 288" fill="none" role="img" aria-label="Escudo oficial Colegio Monteverde">
+  <defs>
+    <!-- Gradiente metálico dorado para el borde del escudo -->
+    <linearGradient id="goldBorder" x1="0" y1="0" x2="240" y2="288" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6B4A0E" />
+      <stop offset="18%" stop-color="#C99A2E" />
+      <stop offset="38%" stop-color="#F6DE82" />
+      <stop offset="56%" stop-color="#B98720" />
+      <stop offset="78%" stop-color="#E5C158" />
+      <stop offset="100%" stop-color="#5E3E09" />
+    </linearGradient>
+
+    <!-- Brillo sutil interior del marco dorado -->
+    <linearGradient id="goldInner" x1="20" y1="20" x2="220" y2="268" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF2B2" />
+      <stop offset="50%" stop-color="#B7841E" />
+      <stop offset="100%" stop-color="#7A5410" />
+    </linearGradient>
+
+    <!-- Fondo burdeos institucional -->
+    <linearGradient id="crimsonField" x1="120" y1="52" x2="120" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B0E26" />
+      <stop offset="60%" stop-color="#7A0B20" />
+      <stop offset="100%" stop-color="#5E0717" />
+    </linearGradient>
+
+    <!-- Gradiente metálico oscuro para tipografía -->
+    <linearGradient id="textBronze" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7C5A16" />
+      <stop offset="45%" stop-color="#3E2B08" />
+      <stop offset="100%" stop-color="#6D4D12" />
+    </linearGradient>
+
+    <!-- Clip del interior del escudo -->
+    <clipPath id="innerShieldClip">
+      <path d="M18 16 H222 V226 C222 248 206 258 182 260 C154 262 132 264 120 274 C108 264 86 262 58 260 C34 258 18 248 18 226 Z" />
+    </clipPath>
+
+    <!-- Arco curvo para MONTEVERDE -->
+    <path id="monteverdeArc" d="M 32 210 Q 120 282 208 210" />
+
+    <!-- Sombra suave para relieve del escudo -->
+    <filter id="softShadow" x="-6%" y="-4%" width="112%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1E1405" flood-opacity="0.22" />
+    </filter>
+  </defs>
+
+  <!-- Escudo exterior metálico dorado -->
+  <g filter="url(#softShadow)">
+    <path
+      d="M8 6 H232 V228 C232 256 212 268 184 270 C154 272 133 274 120 284 C107 274 86 272 56 270 C28 268 8 256 8 228 Z"
+      fill="url(#goldBorder)"
+      stroke="#4A3006"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+  </g>
+
+  <!-- Contenido interior recortado al escudo -->
+  <g clip-path="url(#innerShieldClip)">
+    <!-- Campo burdeos central -->
+    <rect x="16" y="48" width="208" height="175" fill="url(#crimsonField)" />
+
+    <!-- Franja superior blanca para COLEGIO -->
+    <rect x="16" y="16" width="208" height="36" fill="#FFFFFF" />
+    <line x1="16" y1="52" x2="224" y2="52" stroke="url(#goldInner)" stroke-width="3.5" />
+
+    <!-- Texto superior COLEGIO -->
+    <text
+      x="120"
+      y="43"
+      text-anchor="middle"
+      fill="url(#textBronze)"
+      font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif"
+      font-size="27"
+      font-weight="800"
+      letter-spacing="4.5"
+    >COLEGIO</text>
+
+    <!-- Cóndor / Águila blanca estilizada con alas extendidas -->
+    <g stroke="#2F1F08" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Ala izquierda -->
+      <path
+        d="M104 114 C90 92 64 78 28 70 C36 86 42 98 48 112 C56 126 70 134 90 138 L104 134 Z"
+        fill="#FFFFFF"
+      />
+      <!-- Plumas ala izquierda -->
+      <path d="M40 84 L82 96" stroke="#4B3410" stroke-width="2" />
+      <path d="M45 96 L86 106" stroke="#4B3410" stroke-width="2" />
+      <path d="M51 108 L88 116" stroke="#4B3410" stroke-width="2" />
+      <path d="M59 119 L91 125" stroke="#4B3410" stroke-width="2" />
+      <path d="M69 129 L94 133" stroke="#4B3410" stroke-width="1.8" />
+
+      <!-- Ala derecha -->
+      <path
+        d="M136 114 C150 92 176 78 212 70 C204 86 198 98 192 112 C184 126 170 134 150 138 L136 134 Z"
+        fill="#FFFFFF"
+      />
+      <!-- Plumas ala derecha -->
+      <path d="M200 84 L158 96" stroke="#4B3410" stroke-width="2" />
+      <path d="M195 96 L154 106" stroke="#4B3410" stroke-width="2" />
+      <path d="M189 108 L152 116" stroke="#4B3410" stroke-width="2" />
+      <path d="M181 119 L149 125" stroke="#4B3410" stroke-width="2" />
+      <path d="M171 129 L146 133" stroke="#4B3410" stroke-width="1.8" />
+
+      <!-- Cuerpo y pecho del cóndor -->
+      <path
+        d="M104 102 C104 94 110 88 120 88 C130 88 136 94 136 102 L144 132 C142 150 136 168 134 184 H106 C104 168 98 150 96 132 Z"
+        fill="#FFFFFF"
+      />
+
+      <!-- Cabeza y pico mirando hacia la izquierda -->
+      <path
+        d="M108 92 C106 80 112 72 122 72 C131 72 136 78 135 88 L133 98 L108 98 Z"
+        fill="#FFFFFF"
+      />
+      <!-- Pico -->
+      <path d="M110 78 L98 83 L109 87 Z" fill="#E5C158" stroke="#3D2908" stroke-width="1.8" />
+      <!-- Ojo -->
+      <circle cx="116" cy="81" r="2" fill="#2B1B05" stroke="none" />
+
+      <!-- Collarín / detalles de pecho y cola -->
+      <path d="M106 102 Q120 111 134 102" fill="none" stroke="#4A320C" stroke-width="2.4" />
+      <path d="M120 114 V134" stroke="#8C671E" stroke-width="2.2" />
+      <path d="M104 148 Q120 155 136 148" fill="none" stroke="#4A320C" stroke-width="2.2" />
+      <path d="M106 162 Q120 169 134 162" fill="none" stroke="#4A320C" stroke-width="2.2" />
+    </g>
+
+    <!-- Cordillera nevada blanca en la parte inferior -->
+    <path
+      d="M16 178 L46 154 L72 169 L92 152 L118 180 L146 153 L168 168 L192 156 L224 178 V276 H16 Z"
+      fill="#FFFFFF"
+      stroke="#5C4110"
+      stroke-width="2.4"
+      stroke-linejoin="round"
+    />
+
+    <!-- Sombras / aristas doradas de las montañas -->
+    <path
+      d="M46 154 L60 176 L88 188 M92 152 L106 178 M146 153 L132 179 M192 156 L166 181 L142 190"
+      stroke="#8C671E"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      fill="none"
+    />
+
+    <!-- Texto curvo inferior MONTEVERDE -->
+    <text
+      fill="url(#textBronze)"
+      font-family="system-ui, -apple-system, 'Segoe UI', Arial, sans-serif"
+      font-size="22.5"
+      font-weight="800"
+      letter-spacing="2.2"
+    >
+      <textPath href="#monteverdeArc" startOffset="50%" text-anchor="middle">
+        MONTEVERDE
+      </textPath>
+    </text>
+  </g>
+
+  <!-- Ribete interior dorado fino -->
+  <path
+    d="M18 16 H222 V226 C222 248 206 258 182 260 C154 262 132 264 120 274 C108 264 86 262 58 260 C34 258 18 248 18 226 Z"
+    fill="none"
+    stroke="url(#goldInner)"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+</svg>
