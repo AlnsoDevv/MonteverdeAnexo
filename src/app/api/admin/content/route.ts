@@ -219,7 +219,7 @@ export async function POST(request: Request) {
         ok: true,
         mode,
         message:
-          "Cambios publicados correctamente. El sitio web se actualizará automáticamente en ~30 segundos.",
+          "¡Cambios guardados y publicados! La página web se actualizará automáticamente en aproximadamente 30 segundos.",
       });
     }
 
@@ -240,7 +240,7 @@ export async function POST(request: Request) {
         ok: true,
         mode,
         message:
-          "Cambios guardados en cms-store.json. Ya están visibles en todo el sitio web.",
+          "¡Cambios guardados y publicados! En producción la actualización toma aproximadamente 30 segundos en reflejarse en la web.",
       });
     }
 

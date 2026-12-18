@@ -265,7 +265,9 @@ export function AdminDashboard() {
       setHasUnsavedChanges(false);
       setFeedback({
         type: "success",
-        text: data.message ?? "Cambios publicados correctamente.",
+        text:
+          data.message ??
+          "¡Cambios guardados y publicados! La actualización se reflejará en la página web en aproximadamente 30 segundos.",
       });
     } finally {
       setSaving(false);
