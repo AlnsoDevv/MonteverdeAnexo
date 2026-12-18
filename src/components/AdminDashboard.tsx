@@ -75,6 +75,21 @@ const MONTHS = [
   "Diciembre",
 ];
 
+const MONTH_ABBR: Record<string, string> = {
+  Enero: "Ene",
+  Febrero: "Feb",
+  Marzo: "Mar",
+  Abril: "Abr",
+  Mayo: "May",
+  Junio: "Jun",
+  Julio: "Jul",
+  Agosto: "Ago",
+  Septiembre: "Sep",
+  Octubre: "Oct",
+  Noviembre: "Nov",
+  Diciembre: "Dic",
+};
+
 function slugify(text: string): string {
   return text
     .toLowerCase()
@@ -123,7 +138,8 @@ export function AdminDashboard() {
   // --- Estado formulario Calendario ---
   const [editingCalId, setEditingCalId] = useState<string | null>(null);
   const [showCalForm, setShowCalForm] = useState(false);
-  const [calDayLabel, setCalDayLabel] = useState("");
+  const [calStartDay, setCalStartDay] = useState("");
+  const [calEndDay, setCalEndDay] = useState("");
   const [calMonth, setCalMonth] = useState("Marzo");
   const [calCategory, setCalCategory] = useState<CalendarCategory>("Académico");
   const [calTitle, setCalTitle] = useState("");
@@ -321,7 +337,8 @@ export function AdminDashboard() {
   // --- Handlers Calendario ---
   const openNewCalForm = () => {
     setEditingCalId(null);
-    setCalDayLabel("");
+    setCalStartDay("1");
+    setCalEndDay("");
     setCalMonth("Marzo");
     setCalCategory("Académico");
     setCalTitle("");
@@ -332,7 +349,9 @@ export function AdminDashboard() {
 
   const openEditCalForm = (ev: CalendarEvent) => {
     setEditingCalId(ev.id);
-    setCalDayLabel(ev.dayLabel);
+    const nums = ev.dayLabel.match(/\d+/g);
+    setCalStartDay(nums?.[0] ?? "");
+    setCalEndDay(nums?.[1] ?? "");
     setCalMonth(ev.month);
     setCalCategory(ev.category);
     setCalTitle(ev.title);
@@ -343,9 +362,28 @@ export function AdminDashboard() {
 
   const submitCalForm = (e: FormEvent) => {
     e.preventDefault();
+    const startNum = calStartDay ? Math.min(31, Math.max(1, Number(calStartDay))) : null;
+    const endNum = calEndDay ? Math.min(31, Math.max(1, Number(calEndDay))) : null;
+
+    if (startNum !== null && endNum !== null && endNum < startNum) {
+      setFeedback({
+        type: "error",
+        text: "El día de término no puede ser menor al día de inicio.",
+      });
+      return;
+    }
+
+    const abbr = MONTH_ABBR[calMonth] ?? calMonth.slice(0, 3);
+    const computedLabel =
+      startNum !== null && endNum !== null && endNum > startNum
+        ? `${startNum}–${endNum} ${abbr}`
+        : startNum !== null
+        ? `${startNum} ${abbr}`
+        : abbr;
+
     const newEv: CalendarEvent = {
       id: editingCalId ?? `cal-${Date.now()}`,
-      dayLabel: calDayLabel.trim(),
+      dayLabel: computedLabel,
       month: calMonth,
       category: calCategory,
       title: calTitle.trim(),
@@ -984,16 +1022,38 @@ export function AdminDashboard() {
               onSubmit={submitCalForm}
               className="rounded-md border-2 border-brand-700/30 bg-white p-6 shadow-sm space-y-4"
             >
-              <div className="grid gap-4 sm:grid-cols-3">
+              <div className="grid gap-4 sm:grid-cols-4">
                 <div>
                   <label className="block text-xs font-bold text-stone-700">
-                    Fecha corta (ej. 15 Mar) *
+                    Día inicio (1 a 31)
                   </label>
                   <input
-                    type="text"
-                    required
-                    value={calDayLabel}
-                    onChange={(e) => setCalDayLabel(e.target.value)}
+                    type="number"
+                    min={1}
+                    max={31}
+                    value={calStartDay}
+                    onChange={(e) => {
+                      const v = e.target.value.replace(/[^0-9]/g, "");
+                      setCalStartDay(v);
+                    }}
+                    placeholder="Ej. 15"
+                    className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-stone-700">
+                    Día fin (opcional)
+                  </label>
+                  <input
+                    type="number"
+                    min={1}
+                    max={31}
+                    value={calEndDay}
+                    onChange={(e) => {
+                      const v = e.target.value.replace(/[^0-9]/g, "");
+                      setCalEndDay(v);
+                    }}
+                    placeholder="Ej. 18"
                     className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3 py-2 text-sm"
                   />
                 </div>
@@ -1189,10 +1249,14 @@ export function AdminDashboard() {
                     Año vigente *
                   </label>
                   <input
-                    type="text"
+                    type="number"
+                    min={2024}
+                    max={2035}
                     required
                     value={docYear}
-                    onChange={(e) => setDocYear(e.target.value)}
+                    onChange={(e) =>
+                      setDocYear(e.target.value.replace(/[^0-9]/g, ""))
+                    }
                     className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3 py-2 text-sm"
                   />
                 </div>
@@ -1401,10 +1465,14 @@ export function AdminDashboard() {
                     Año *
                   </label>
                   <input
-                    type="text"
+                    type="number"
+                    min={2024}
+                    max={2035}
                     required
                     value={supYear}
-                    onChange={(e) => setSupYear(e.target.value)}
+                    onChange={(e) =>
+                      setSupYear(e.target.value.replace(/[^0-9]/g, ""))
+                    }
                     className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3 py-2 text-sm"
                   />
                 </div>
