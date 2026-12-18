@@ -33,6 +33,7 @@ export async function GET() {
     status: 200,
     headers: {
       "Content-Type": "image/svg+xml; charset=utf-8",
+      "X-Content-Type-Options": "nosniff",
       "Cache-Control": "public, max-age=86400, immutable",
     },
   });

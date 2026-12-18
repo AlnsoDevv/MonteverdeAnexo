@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { DocumentsExplorer } from "@/components/DocumentsExplorer";
+import { SupplyListsSection } from "@/components/SupplyListsSection";
 import { contentRepository } from "@/lib/content/repository";
 
 export const metadata: Metadata = {
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 
 export default function DocumentosPage() {
   const documents = contentRepository.getDocuments();
+  const supplyLists = contentRepository.getSupplyLists();
 
   return (
     <div>
@@ -26,8 +28,13 @@ export default function DocumentosPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <DocumentsExplorer documents={documents} />
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-14">
+        <div id="protocolos" className="scroll-mt-24">
+          <DocumentsExplorer documents={documents} />
+        </div>
+        <div id="listas-de-utiles" className="scroll-mt-24">
+          <SupplyListsSection items={supplyLists} />
+        </div>
       </section>
     </div>
   );

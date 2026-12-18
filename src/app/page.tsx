@@ -9,16 +9,17 @@ import {
 import { BankAccountCard } from "@/components/BankAccountCard";
 import { CampusBuildingIcon } from "@/components/BrandIcons";
 import { CampusImage } from "@/components/CampusImage";
+import { PhotoGallery } from "@/components/PhotoGallery";
+import { SchoolCalendar } from "@/components/SchoolCalendar";
 import { getSchoolPhotos } from "@/lib/content/gallery";
 import { contentRepository, formatChileanDate } from "@/lib/content/repository";
-
-export const dynamic = "force-dynamic";
 
 export default function HomePage() {
   const site = contentRepository.getSiteInfo();
   const featuredNews = contentRepository.getFeaturedNews(3);
   const campuses = contentRepository.getCampuses();
   const bankAccount = contentRepository.getBankAccount();
+  const calendarEvents = contentRepository.getCalendarEvents();
   const schoolPhotos = getSchoolPhotos();
   const heroPhoto = schoolPhotos[0]?.src ?? "/images/hero-campus.jpg";
   const heroAlt =
@@ -27,14 +28,14 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero institucional limpio y de alto contraste */}
-      <section className="relative overflow-hidden bg-slate-950 text-white">
+      <section className="relative overflow-hidden bg-stone-950 text-white">
         <div className="absolute inset-0">
           <CampusImage
             src={heroPhoto}
             alt={heroAlt}
             className="h-full w-full object-cover opacity-45"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-slate-950/95 via-slate-950/75 to-brand-950/45" />
+          <div className="absolute inset-0 bg-gradient-to-r from-stone-950/92 via-stone-950/72 to-brand-950/55" />
         </div>
 
         <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
@@ -67,7 +68,7 @@ export default function HomePage() {
                 href={site.fullCollegeUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center rounded-md border border-white/20 bg-slate-900/70 px-5 py-3.5 text-sm font-semibold text-white hover:bg-slate-900 transition-colors"
+                className="inline-flex items-center rounded-md border border-white/25 bg-stone-900/75 px-5 py-3.5 text-sm font-semibold text-white hover:bg-stone-900 transition-colors"
               >
                 <span>Ir a FullCollege</span>
               </a>
@@ -204,38 +205,30 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Galería Monteverde Anexo */}
+      {/* Calendario de Fechas Clave */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <h2 className="font-display text-3xl font-bold tracking-tight text-slate-950">
-            Galería Monteverde Anexo
-          </h2>
-          <a
-            href={site.instagramUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 hover:border-brand-400 hover:text-brand-700 transition-colors"
-          >
-            <Instagram className="h-4 w-4 text-brand-700" aria-hidden="true" />
-            <span>Seguir a {site.instagramHandle}</span>
-          </a>
-        </div>
+        <SchoolCalendar events={calendarEvents} />
+      </section>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {schoolPhotos.map((photo) => (
-            <figure
-              key={photo.src}
-              className="group overflow-hidden rounded-md border border-slate-200 bg-slate-100 shadow-sm"
+      {/* Galería Monteverde Anexo */}
+      <section className="border-t border-slate-200 bg-white py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <h2 className="font-display text-3xl font-bold tracking-tight text-slate-950">
+              Galería Monteverde Anexo
+            </h2>
+            <a
+              href={site.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-900 hover:border-brand-400 hover:text-brand-700 transition-colors"
             >
-              <div className="aspect-[4/3] overflow-hidden">
-                <CampusImage
-                  src={photo.src}
-                  alt={photo.alt}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-            </figure>
-          ))}
+              <Instagram className="h-4 w-4 text-brand-700" aria-hidden="true" />
+              <span>Seguir a {site.instagramHandle}</span>
+            </a>
+          </div>
+
+          <PhotoGallery photos={schoolPhotos} />
         </div>
       </section>
 
@@ -253,7 +246,7 @@ export default function HomePage() {
             <div className="pt-2">
               <Link
                 href="/contacto"
-                className="inline-flex items-center rounded-full bg-slate-950 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-800 transition-colors"
+                className="inline-flex items-center rounded-full bg-brand-700 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-800 transition-colors"
               >
                 <span>Ir a Contacto y Mapa</span>
               </Link>

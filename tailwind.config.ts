@@ -10,17 +10,17 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          50: "#fdf2f3",
-          100: "#fce7e9",
-          200: "#f8d0d5",
-          300: "#f2a9b3",
-          400: "#e87888",
-          500: "#d6455d",
-          600: "#b8233c",
-          700: "#991b31",
-          800: "#7f192c",
-          900: "#6b1929",
-          950: "#3b0913",
+          50: "#f9f1f3",
+          100: "#f2e1e5",
+          200: "#e4c3cb",
+          300: "#cf99a7",
+          400: "#a86274",
+          500: "#782438",
+          600: "#5c1122",
+          700: "#4d0d1c",
+          800: "#3b0915",
+          900: "#2e0710",
+          950: "#1f040b",
         },
         surface: {
           50: "#faf9f7",
@@ -29,8 +29,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
-        display: ["var(--font-inter)", "system-ui", "sans-serif"],
+        sans: ["var(--font-poppins)", "system-ui", "sans-serif"],
+        display: ["var(--font-poppins)", "system-ui", "sans-serif"],
       },
       keyframes: {
         marquee: {

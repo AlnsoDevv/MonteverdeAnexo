@@ -12,8 +12,6 @@ import { CampusImage } from "@/components/CampusImage";
 import { getSchoolPhotos } from "@/lib/content/gallery";
 import { contentRepository } from "@/lib/content/repository";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Nuestro Colegio",
   description:
@@ -69,7 +67,10 @@ export default function ColegioPage() {
       </section>
 
       {/* Presentación + imagen */}
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section
+        id="proyecto"
+        className="scroll-mt-24 mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"
+      >
         <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
           <div className="space-y-5 lg:col-span-6">
             <h2 className="font-display text-2xl font-bold text-slate-950 sm:text-3xl">
@@ -114,7 +115,10 @@ export default function ColegioPage() {
         </div>
 
         {/* Sellos */}
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div
+          id="sellos"
+          className="scroll-mt-24 mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+        >
           {PILLARS.map((pillar) => {
             const Icon = pillar.icon;
             return (
@@ -138,7 +142,10 @@ export default function ColegioPage() {
       </section>
 
       {/* Sedes */}
-      <section className="border-t border-slate-200 bg-white py-16">
+      <section
+        id="sedes"
+        className="scroll-mt-24 border-t border-slate-200 bg-white py-16"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="font-display text-2xl font-bold text-slate-950 sm:text-3xl">
             Nuestras Sedes en Peñalolén

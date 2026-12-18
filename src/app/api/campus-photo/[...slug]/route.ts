@@ -22,17 +22,26 @@ export async function GET(_request: Request, context: RouteContext) {
     return new NextResponse("Not found", { status: 404 });
   }
 
-  const filename = path.basename(slug[0]);
+  const rawName = slug[0];
+  if (rawName.includes("..") || rawName.includes("/") || rawName.includes("\\")) {
+    return new NextResponse("Forbidden", { status: 400 });
+  }
+
+  const filename = path.basename(rawName);
   const ext = path.extname(filename).toLowerCase();
   const mime = MIME_BY_EXT[ext];
   if (!mime) {
     return new NextResponse("Unsupported format", { status: 400 });
   }
 
-  const imagesDir = path.join(process.cwd(), "images");
-  const fullPath = path.join(imagesDir, filename);
+  const imagesDir = path.resolve(process.cwd(), "images");
+  const fullPath = path.resolve(imagesDir, filename);
 
-  if (!fullPath.startsWith(imagesDir) || !fs.existsSync(fullPath)) {
+  if (
+    !fullPath.startsWith(imagesDir + path.sep) ||
+    !fs.existsSync(fullPath) ||
+    !fs.statSync(fullPath).isFile()
+  ) {
     return new NextResponse("Not found", { status: 404 });
   }
 
@@ -41,6 +50,7 @@ export async function GET(_request: Request, context: RouteContext) {
     status: 200,
     headers: {
       "Content-Type": mime,
+      "X-Content-Type-Options": "nosniff",
       "Cache-Control": "public, max-age=3600",
     },
   });

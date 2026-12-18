@@ -1,6 +1,36 @@
+/* Paleta burdeos institucional Colegio Monteverde */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Fuerza la paleta burdeos vino tinto en caliente sin reiniciar next dev */
+.bg-brand-600 {
+  background-color: #5c1122;
+}
+.bg-brand-700 {
+  background-color: #4d0d1c;
+}
+.bg-brand-800 {
+  background-color: #3b0915;
+}
+.bg-brand-950 {
+  background-color: #24050d;
+}
+.hover\:bg-brand-500:hover {
+  background-color: #6e162b;
+}
+.hover\:bg-brand-600:hover {
+  background-color: #5c1122;
+}
+.hover\:bg-brand-800:hover {
+  background-color: #3b0915;
+}
+.text-brand-700 {
+  color: #5c1122;
+}
+.text-brand-800 {
+  color: #4d0d1c;
+}
 
 @layer base {
   html {
@@ -8,7 +38,7 @@
   }
 
   body {
-    @apply bg-surface-50 text-slate-900 antialiased selection:bg-brand-700 selection:text-white;
+    @apply bg-surface-50 text-stone-900 antialiased selection:bg-brand-700 selection:text-white;
   }
 }
 

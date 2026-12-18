@@ -84,3 +84,35 @@ export interface CommunityPost {
   image: string;
   imageAlt: string;
 }
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+  category: "Admisión" | "Plataformas" | "Pagos y Becas" | "Funcionamiento";
+}
+
+export type CalendarCategory = "Académico" | "Admisión" | "Vacaciones" | "Comunidad";
+
+export interface CalendarEvent {
+  id: string;
+  month: string;
+  dayLabel: string;
+  title: string;
+  description: string;
+  category: CalendarCategory;
+}
+
+export type SchoolLevel =
+  | "Educación Parvularia"
+  | "Enseñanza Básica"
+  | "Enseñanza Media";
+
+export interface SupplyListItem {
+  id: string;
+  grade: string;
+  level: SchoolLevel;
+  year: string;
+  includesReadingPlan: boolean;
+  url: string;
+}

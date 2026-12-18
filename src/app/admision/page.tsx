@@ -1,12 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, FileDown, HelpCircle, Mail } from "lucide-react";
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { contentRepository } from "@/lib/content/repository";
 
 export const metadata: Metadata = {
   title: "Admisión y Matrículas 2027",
   description:
     "Proceso paso a paso de Admisión y Matrículas 2027 en Colegio Monteverde: documentación requerida, SAE y descarga de circular oficial.",
+  openGraph: {
+    title: "Admisión y Matrículas 2027 | Colegio Monteverde",
+    description:
+      "Requisitos SAE, etapas del proceso y descarga oficial de la Circular de Matrículas 2027.",
+    images: [{ url: "/images/Entrada.jpeg", width: 1200, height: 630 }],
+  },
 };
 
 export default function AdmisionPage() {
@@ -14,6 +21,7 @@ export default function AdmisionPage() {
   const steps = contentRepository.getAdmissionSteps();
   const requiredDocs = contentRepository.getAdmissionDocumentsRequired();
   const matriculasCircular = contentRepository.getNewsBySlug("matriculas-2027");
+  const faqs = contentRepository.getFaqs();
 
   return (
     <div>
@@ -53,7 +61,7 @@ export default function AdmisionPage() {
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12">
           {/* Paso a paso */}
-          <div className="lg:col-span-7">
+          <div id="etapas" className="scroll-mt-24 lg:col-span-7">
             <h2 className="font-display text-2xl font-bold text-slate-950">
               Etapas del Proceso
             </h2>
@@ -85,7 +93,7 @@ export default function AdmisionPage() {
           </div>
 
           {/* Documentación requerida */}
-          <div className="space-y-6 lg:col-span-5">
+          <div id="documentacion" className="scroll-mt-24 space-y-6 lg:col-span-5">
             <div className="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-7">
               <h2 className="font-display text-xl font-bold text-slate-950">
                 Documentación Requerida (Estudiantes Nuevos SAE)
@@ -145,6 +153,10 @@ export default function AdmisionPage() {
               </ul>
             </div>
           </div>
+        </div>
+
+        <div id="faq" className="scroll-mt-24 mt-16 border-t border-slate-200 pt-14">
+          <FaqAccordion items={faqs} />
         </div>
       </section>
     </div>

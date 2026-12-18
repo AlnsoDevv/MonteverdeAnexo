@@ -21,6 +21,21 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: item.title,
     description: item.summary,
+    openGraph: {
+      type: "article",
+      locale: "es_CL",
+      title: item.title,
+      description: item.summary,
+      publishedTime: item.publishedAt,
+      images: [
+        {
+          url: "/images/Entrada.jpeg",
+          width: 1200,
+          height: 630,
+          alt: item.title,
+        },
+      ],
+    },
   };
 }
 

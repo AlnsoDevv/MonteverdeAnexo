@@ -23,7 +23,7 @@ export function CampusImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex items-center justify-center bg-gradient-to-br from-brand-900 via-brand-800 to-slate-900 p-6 text-center text-white ${className}`}
+        className={`flex items-center justify-center bg-gradient-to-br from-brand-900 via-brand-800 to-stone-950 p-6 text-center text-white ${className}`}
       >
         <div className="space-y-2 opacity-90">
           <SchoolCrest alt="" className="mx-auto h-14 w-auto drop-shadow-md" />

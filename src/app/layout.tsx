@@ -1,26 +1,50 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Poppins } from "next/font/google";
 import "./globals.css";
 import { AnnouncementTicker } from "@/components/AnnouncementTicker";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { contentRepository } from "@/lib/content/repository";
 
-const inter = Inter({
+const poppins = Poppins({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-inter",
+  weight: ["500", "600", "700", "800", "900"],
+  variable: "--font-poppins",
   display: "swap",
 });
 
 const site = contentRepository.getSiteInfo();
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://web.colegiomonteverde.cl"
+  ),
   title: {
     default: `${site.name} | Peñalolén, Santiago`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
+  openGraph: {
+    type: "website",
+    locale: "es_CL",
+    siteName: site.name,
+    title: `${site.name} | Peñalolén, Santiago`,
+    description: site.description,
+    images: [
+      {
+        url: "/images/Entrada.jpeg",
+        width: 1200,
+        height: 630,
+        alt: "Fachada oficial del Colegio Monteverde en Peñalolén",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${site.name} | Peñalolén, Santiago`,
+    description: site.description,
+    images: ["/images/Entrada.jpeg"],
+  },
   icons: {
     icon: [{ url: "/api/favicon?v=2", type: "image/svg+xml" }],
     shortcut: "/api/favicon?v=2",
@@ -36,8 +60,8 @@ export default function RootLayout({
   const announcements = contentRepository.getAnnouncements();
 
   return (
-    <html lang="es" className={inter.variable}>
-      <body className="flex min-h-screen flex-col font-sans">
+    <html lang="es" className={poppins.variable}>
+      <body className="flex min-h-screen flex-col font-sans font-medium">
         <a
           href="#contenido-principal"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand-700 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"

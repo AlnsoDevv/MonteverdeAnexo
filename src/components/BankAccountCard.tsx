@@ -147,8 +147,7 @@ export function BankAccountCard({ bankAccount }: BankAccountCardProps) {
           >
             {bankAccount.receiptEmail}
           </a>{" "}
-          indicando en el asunto:{" "}
-          <strong>{bankAccount.receiptSubject}</strong>.
+          indicando en el asunto: <strong>{bankAccount.receiptSubject}</strong>.
         </p>
       </div>
     </div>

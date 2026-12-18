@@ -3,6 +3,7 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { BankAccountCard } from "@/components/BankAccountCard";
 import { CampusBuildingIcon } from "@/components/BrandIcons";
 import { ContactForm } from "@/components/ContactForm";
+import { FaqAccordion } from "@/components/FaqAccordion";
 import { contentRepository } from "@/lib/content/repository";
 
 export const metadata: Metadata = {
@@ -15,6 +16,7 @@ export default function ContactoPage() {
   const site = contentRepository.getSiteInfo();
   const campuses = contentRepository.getCampuses();
   const bankAccount = contentRepository.getBankAccount();
+  const faqs = contentRepository.getFaqs();
   const mainCampus = campuses[0];
 
   return (
@@ -34,7 +36,7 @@ export default function ContactoPage() {
 
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 space-y-12">
         {/* Tarjetas de sedes */}
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div id="sedes" className="scroll-mt-24 grid gap-6 lg:grid-cols-2">
           {campuses.map((campus) => (
             <div
               key={campus.id}
@@ -109,11 +111,14 @@ export default function ContactoPage() {
 
         {/* Formulario + Mapa */}
         <div className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
+          <div id="formulario" className="scroll-mt-24 lg:col-span-7">
             <ContactForm />
           </div>
 
-          <div className="overflow-hidden rounded-md border border-slate-200 bg-white shadow-sm lg:col-span-5 flex flex-col">
+          <div
+            id="mapa"
+            className="scroll-mt-24 overflow-hidden rounded-md border border-slate-200 bg-white shadow-sm lg:col-span-5 flex flex-col"
+          >
             <div className="border-b border-slate-100 p-5">
               <h2 className="font-display text-lg font-bold text-slate-950">
                 Ubicación Sede Tagua Tagua
@@ -135,6 +140,11 @@ export default function ContactoPage() {
         {/* Datos bancarios */}
         <div id="mensualidades" className="scroll-mt-24">
           <BankAccountCard bankAccount={bankAccount} />
+        </div>
+
+        {/* Preguntas Frecuentes */}
+        <div id="faq" className="scroll-mt-24 border-t border-slate-200 pt-12">
+          <FaqAccordion items={faqs} />
         </div>
       </section>
     </div>

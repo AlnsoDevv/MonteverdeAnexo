@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manual de Funcionamiento — Sitio Web Colegio Monteverde</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+      color: #1c1917;
+      background: #f5f3ef;
+      line-height: 1.55;
+      font-size: 13px;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #1c1917;
+      color: #fff;
+      padding: 12px 24px;
+      border-bottom: 3px solid #5c1122;
+    }
+    .toolbar p { font-size: 13px; color: #e7e5e4; }
+    .btn-print {
+      background: #5c1122;
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 20px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: #4d0d1c; }
+    .sheet {
+      max-width: 210mm;
+      margin: 24px auto;
+      background: #ffffff;
+      padding: 20mm 18mm;
+      box-shadow: 0 8px 30px rgba(28, 25, 23, 0.08);
+      border-radius: 6px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid #5c1122;
+      margin-bottom: 22px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand img {
+      height: 58px;
+      width: auto;
+      mix-blend-mode: multiply;
+    }
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 800;
+      color: #1c1917;
+      line-height: 1.2;
+    }
+    .brand span {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #5c1122;
+      margin-top: 2px;
+    }
+    .meta {
+      text-align: right;
+      font-size: 11px;
+      color: #57534e;
+    }
+    h2 {
+      font-size: 15px;
+      font-weight: 700;
+      color: #4d0d1c;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #e7e5e4;
+      page-break-after: avoid;
+    }
+    p { margin-bottom: 8px; color: #292524; }
+    ul { margin: 6px 0 12px 18px; }
+    li { margin-bottom: 5px; color: #292524; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 10px 0 14px;
+    }
+    .card {
+      border: 1px solid #e7e5e4;
+      border-radius: 6px;
+      padding: 12px 14px;
+      background: #faf9f7;
+      break-inside: avoid;
+    }
+    .card h3 {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1c1917;
+      margin-bottom: 4px;
+    }
+    .card p { font-size: 12px; margin-bottom: 0; color: #44403c; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 12px;
+    }
+    th, td {
+      border: 1px solid #e7e5e4;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #4d0d1c;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    tr:nth-child(even) td { background: #faf9f7; }
+    .callout {
+      border-left: 4px solid #5c1122;
+      background: #f9f1f3;
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin: 12px 0;
+      font-size: 12px;
+      break-inside: avoid;
+    }
+    .footer-note {
+      margin-top: 24px;
+      padding-top: 12px;
+      border-top: 1px solid #e7e5e4;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #78716c;
+    }
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none !important; }
+      .sheet {
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+        border-radius: 0;
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <p><strong>Vista previa lista para exportar a PDF</strong> — Haz clic en el botón y elige "Guardar como PDF".</p>
+    <button class="btn-print" onclick="window.print()">Guardar como PDF</button>
+  </div>
+
+  <main class="sheet">
+    <header class="header">
+      <div class="brand">
+        <img src="../public/images/escudo-monteverde.jpg" alt="Escudo Colegio Monteverde" />
+        <div>
+          <h1>Manual de Funcionamiento del Sitio Web</h1>
+          <span>Colegio Monteverde · Fundación Educacional Monteverde</span>
+        </div>
+      </div>
+      <div class="meta">
+        <strong>Documento Informativo</strong><br />
+        Peñalolén, Santiago<br />
+        Versión 1.0
+      </div>
+    </header>
+
+    <p>
+      Este documento explica de manera clara cómo está organizado y cómo funciona el nuevo sitio web institucional de
+      <strong>Colegio Monteverde</strong>, pensado para facilitar el acceso a la información de apoderados y familias,
+      reducir consultas repetitivas en Secretaría y garantizar seguridad y velocidad en computador y celular.
+    </p>
+
+    <h2>1. Navegación y Elementos Globales</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Pista Superior Giratoria de Anuncios</h3>
+        <p>Reemplaza los avisos emergentes (pop-ups) que tapaban la pantalla. Muestra comunicados clave en una sola fila continua, se pausa automáticamente al pasar el cursor e incluye botón de pausa.</p>
+      </div>
+      <div class="card">
+        <h3>Menú Inteligente y FullCollege</h3>
+        <p>Barra superior fija con escudo oficial HD transparente. Al pasar el mouse por cada sección se despliegan accesos directos a sus subsecciones, más un botón destacado de acceso directo a FullCollege.</p>
+      </div>
+    </div>
+
+    <h2>2. Estructura de Páginas y Funcionalidades</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 22%;">Sección / Ruta</th>
+          <th>¿Qué contiene y cómo ayuda a la comunidad?</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Inicio</strong><br /><code>/</code></td>
+          <td>Portada con foto real del establecimiento, accesos directos a Admisión 2027, Protocolos y FullCollege; 3 circulares más recientes; Sedes Tagua Tagua y Caburga con teléfonos clicables; Calendario de Fechas Clave filtrable; <strong>Galería Monteverde Anexo</strong> con visor ampliado (Lightbox); y tarjeta de Pago de Mensualidades con copia en 1 clic.</td>
+        </tr>
+        <tr>
+          <td><strong>Nuestro Colegio</strong><br /><code>/colegio</code></td>
+          <td>Presentación del Proyecto Educativo Institucional, los 4 sellos formativos, acceso a Cuenta Pública y detalle de ambas sedes en Peñalolén.</td>
+        </tr>
+        <tr>
+          <td><strong>Admisión 2027</strong><br /><code>/admision</code></td>
+          <td>Guía paso a paso del proceso SAE, listado claro de documentación física requerida para estudiantes nuevos, descarga directa de la Circular de Matrículas 2027, correos de apoyo y Preguntas Frecuentes desplegables.</td>
+        </tr>
+        <tr>
+          <td><strong>Documentos</strong><br /><code>/documentos</code></td>
+          <td><strong>Buscador instantáneo</strong> (insensible a tildes) y filtros por categoría para los 18 Protocolos vigentes (enlaces directos a Google Drive), Reglamento Interno (RICE), Planes y PEI. Incluye además el selector de <strong>Listas de Útiles y Plan Lector</strong> por nivel (Parvularia, Básica y Media).</td>
+        </tr>
+        <tr>
+          <td><strong>Noticias</strong><br /><code>/noticias</code></td>
+          <td>Historial ordenado y filtrable de circulares y noticias, cada una con URL amigable y previsualización profesional automática al compartirse por grupos de WhatsApp (Open Graph).</td>
+        </tr>
+        <tr>
+          <td><strong>Contacto</strong><br /><code>/contacto</code></td>
+          <td>Teléfonos directos (<code>tel:</code>) y correos (<code>mailto:</code>) de ambas sedes, formulario de consulta en línea, mapa interactivo de Sede Tagua Tagua, datos bancarios copiables en 1 clic y Preguntas Frecuentes.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3. Seguridad, Velocidad y Continuidad de Servicios</h2>
+    <ul>
+      <li><strong>Conexión cifrada HTTPS forzada:</strong> Todo tráfico HTTP es redirigido automáticamente a HTTPS con protección HSTS y certificado SSL renovable.</li>
+      <li><strong>Cabeceras de seguridad activas:</strong> Protección contra incrustación maliciosa (<code>X-Frame-Options</code>), <code>Content-Security-Policy</code>, <code>X-Content-Type-Options: nosniff</code> y bloqueo de permisos innecesarios de cámara/micrófono.</li>
+      <li><strong>Sin vulnerabilidades de WordPress:</strong> Al no depender de plugins de terceros ni base de datos PHP expuesta, se reducen drásticamente los riesgos de hackeo o caída del sitio.</li>
+      <li><strong>100 % responsivo y veloz:</strong> Precarga inteligente de rutas para navegación instantánea y diseño adaptado a celulares (sin desbordamientos ni scroll excesivo).</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Publicación en Vercel — Correos y Google Classroom 100 % intactos:</strong> El sitio se aloja en <strong>Vercel</strong> (nube rápida y segura con HTTPS automático) apuntando únicamente el subdominio <code>web.colegiomonteverde.cl</code> mediante un registro DNS (<code>CNAME</code>). Los correos institucionales <code>@colegiomonteverde.cl</code>, Google Drive y Google Classroom corren en Google Workspace (registros <code>MX</code> de Google), completamente aparte: publicar o actualizar la web <strong>no interrumpe, borra ni afecta</strong> ningún correo ni cuenta de Google.
+    </div>
+
+    <h2>4. Cómo se Actualiza el Contenido</h2>
+    <p>
+      El sitio está construido con una arquitectura modular y escalable que permite administrar el contenido de dos formas según la modalidad elegida por el colegio:
+    </p>
+    <ul>
+      <li><strong>Con Panel de Administración (Modalidad Pago Único):</strong> Dirección o Secretaría ingresa con usuario y contraseña privada para publicar o editar circulares, noticias y fechas del calendario en pocos minutos, sin tocar código.</li>
+      <li><strong>Con Gestión Delegada (Modalidad Mensual):</strong> El colegio envía las circulares, fechas o fotografías por correo o WhatsApp y el desarrollador se encarga de publicarlas, mantener respaldos y supervisar el sitio.</li>
+    </ul>
+
+    <footer class="footer-note">
+      <span>Colegio Monteverde · Manual de Funcionamiento Web</span>
+      <span>Preparado por: Alonso Quilapán · Estudiante de Ingeniería Civil en Informática y Telecomunicaciones</span>
+    </footer>
+  </main>
+</body>
+</html>

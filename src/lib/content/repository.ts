@@ -6,17 +6,23 @@ import {
   CAMPUSES,
   COMMUNITY_POSTS,
   DOCUMENTS,
+  FAQ_ITEMS,
   NEWS_ITEMS,
+  SCHOOL_CALENDAR_EVENTS,
   SITE_INFO,
+  SUPPLY_LISTS,
 } from "./data";
 import type {
   AdmissionStep,
   AnnouncementItem,
   BankAccountInfo,
+  CalendarEvent,
   CampusLocation,
   CommunityPost,
+  FaqItem,
   InstitutionalDocument,
   NewsItem,
+  SupplyListItem,
 } from "./types";
 
 /**
@@ -39,6 +45,9 @@ export const contentRepository = {
     NEWS_ITEMS.find((item) => item.slug === slug),
   getDocuments: (): InstitutionalDocument[] => DOCUMENTS,
   getCommunityPosts: (): CommunityPost[] => COMMUNITY_POSTS,
+  getFaqs: (): FaqItem[] => FAQ_ITEMS,
+  getCalendarEvents: (): CalendarEvent[] => SCHOOL_CALENDAR_EVENTS,
+  getSupplyLists: (): SupplyListItem[] => SUPPLY_LISTS,
 };
 
 export function formatChileanDate(isoDate: string): string {

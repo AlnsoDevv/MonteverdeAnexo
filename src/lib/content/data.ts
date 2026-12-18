@@ -2,10 +2,13 @@ import type {
   AdmissionStep,
   AnnouncementItem,
   BankAccountInfo,
+  CalendarEvent,
   CampusLocation,
   CommunityPost,
+  FaqItem,
   InstitutionalDocument,
   NewsItem,
+  SupplyListItem,
 } from "./types";
 
 export const SITE_INFO = {
@@ -85,8 +88,6 @@ export const CAMPUSES: CampusLocation[] = [
     name: "Sede Caburga",
     subtitle: "Peñalolén · Atención Académica y Secretaría",
     address: "Peñalolén, Santiago",
-    addressNote:
-      "Dirección exacta por confirmar con Dirección para publicación en producción.",
     schedule: "Lunes a Viernes: 08:00 – 12:30 hrs y 14:00 – 17:30 hrs",
     phones: [
       { label: "Secretaría", display: "+56 2 2279 1511", href: "tel:+56222791511" },
@@ -532,5 +533,217 @@ export const COMMUNITY_POSTS: CommunityPost[] = [
       "Actividades deportivas y encuentros escolares que fortalecen el trabajo en equipo, la vida saludable y el respeto mutuo.",
     image: "/images/sede-deportes.jpg",
     imageAlt: "Cancha deportiva y patio techado escolar",
+  },
+];
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: "faq-fullcollege",
+    category: "Plataformas",
+    question: "¿Cómo ingreso como apoderado a la plataforma FullCollege?",
+    answer:
+      "Puedes acceder directamente desde el botón FullCollege en la barra superior de esta web (fullcollege.cl). Si olvidaste tu clave o eres apoderado nuevo, solicítala en Secretaría o escribiendo a colegios@colegiomonteverde.cl indicando nombre y curso del estudiante.",
+  },
+  {
+    id: "faq-horarios",
+    category: "Funcionamiento",
+    question: "¿Cuáles son los horarios de atención de Secretaría?",
+    answer:
+      "Atendemos de lunes a viernes de 08:00 a 12:30 hrs y de 14:00 a 17:30 hrs en nuestras sedes Tagua Tagua y Caburga. Sábados y domingos el establecimiento permanece cerrado.",
+  },
+  {
+    id: "faq-uniforme",
+    category: "Funcionamiento",
+    question: "¿Cuál es el uniforme oficial del establecimiento?",
+    answer:
+      "Los estudiantes asisten con el uniforme tradicional o el buzo oficial del Colegio Monteverde. Recomendamos marcar todas las prendas y útiles con el nombre completo y curso del estudiante.",
+  },
+  {
+    id: "faq-comprobante",
+    category: "Pagos y Becas",
+    question: "¿Dónde debo enviar el comprobante de pago de mensualidad?",
+    answer:
+      "Una vez realizada la transferencia a la Cuenta Corriente del Banco de Chile (N° 8007871307, Fundación Educacional Monteverde), debes enviar el comprobante a jaimesantander@colegiomonteverde.cl indicando en el asunto: Nombre, Apellido y Curso del Alumno(a). Para certificados escribe a mensualidades@colegiomonteverde.cl.",
+  },
+  {
+    id: "faq-becas",
+    category: "Pagos y Becas",
+    question: "¿Cómo puedo consultar sobre becas o Gratuidad?",
+    answer:
+      "Para consultas de postulación a becas puedes escribir a postulacionesbecas@colegiomonteverde.cl. Además, puedes revisar el comunicado oficial de Gratuidad 2026 en la sección Circulares y Noticias.",
+  },
+  {
+    id: "faq-sae",
+    category: "Admisión",
+    question: "¿Cómo postulo a un estudiante nuevo para el próximo año?",
+    answer:
+      "La postulación se realiza a través del Sistema de Admisión Escolar (SAE) del Ministerio de Educación. Una vez asignada la vacante, debes presentar los documentos físicos detallados en nuestra sección Admisión y Matrículas 2027.",
+  },
+];
+
+export const SCHOOL_CALENDAR_EVENTS: CalendarEvent[] = [
+  {
+    id: "cal-1",
+    month: "Febrero",
+    dayLabel: "25 Feb",
+    title: "Inicio de Clases — Ambas Sedes",
+    description:
+      "Retorno escolar en Sede Tagua Tagua y Sede Caburga con jornadas de adaptación inicial.",
+    category: "Académico",
+  },
+  {
+    id: "cal-2",
+    month: "Marzo",
+    dayLabel: "31 Mar",
+    title: "Cuenta Pública Institucional",
+    description:
+      "Presentación de resultados académicos, financieros, convivencia escolar y área psicosocial.",
+    category: "Comunidad",
+  },
+  {
+    id: "cal-3",
+    month: "Junio",
+    dayLabel: "22 Jun",
+    title: "Inicio Vacaciones de Invierno",
+    description:
+      "Receso escolar de mitad de año según calendario oficial del Ministerio de Educación.",
+    category: "Vacaciones",
+  },
+  {
+    id: "cal-4",
+    month: "Agosto",
+    dayLabel: "Ago",
+    title: "Periodo Principal de Postulación SAE",
+    description:
+      "Postulación online para familias nuevas interesadas en ingresar a Colegio Monteverde.",
+    category: "Admisión",
+  },
+  {
+    id: "cal-5",
+    month: "Septiembre",
+    dayLabel: "14–18 Sep",
+    title: "Semana de Fiestas Patrias",
+    description:
+      "Actividades comunitarias de chilenidad y receso de Fiestas Patrias.",
+    category: "Comunidad",
+  },
+  {
+    id: "cal-6",
+    month: "Diciembre",
+    dayLabel: "Dic",
+    title: "Cierre de Año Escolar y Matrículas 2027",
+    description:
+      "Proceso presencial de matrículas para estudiantes nuevos (SAE) y antiguos.",
+    category: "Admisión",
+  },
+];
+
+const UTILES_BASE_URL =
+  "https://web.colegiomonteverde.cl/lista-de-utiles-2026-colegio-monteverde/";
+
+export const SUPPLY_LISTS: SupplyListItem[] = [
+  {
+    id: "sup-kinder",
+    grade: "Kínder",
+    level: "Educación Parvularia",
+    year: "2026",
+    includesReadingPlan: false,
+    url: UTILES_BASE_URL,
+  },
+  {
+    id: "sup-1b",
+    grade: "1° Básico",
+    level: "Enseñanza Básica",
+    year: "2026",
+    includesReadingPlan: true,
+    url: UTILES_BASE_URL,
+  },
+  {
+    id: "sup-2b",
+    grade: "2° Básico",
+    level: "Enseñanza Básica",
+    year: "2026",
+    includesReadingPlan: true,
+    url: UTILES_BASE_URL,
+  },
+  {
+    id: "sup-3b",
+    grade: "3° Básico",
+    level: "Enseñanza Básica",
+    year: "2026",
+    includesReadingPlan: true,
+    url: UTILES_BASE_URL,
+  },
+  {
+    id: "sup-4b",
+    grade: "4° Básico",
+    level: "Enseñanza Básica",
+    year: "2026",
+    includesReadingPlan: true,
+    url: UTILES_BASE_URL,
+  },
+  {
+    id: "sup-5b",
+    grade: "5° Básico",
+    level: "Enseñanza Básica",
+    year: "2026",
+    includesReadingPlan: true,
+    url: UTILES_BASE_URL,
+  },
+  {
+    id: "sup-6b",
+    grade: "6° Básico",
+    level: "Enseñanza Básica",
+    year: "2026",
+    includesReadingPlan: true,
+    url: UTILES_BASE_URL,
+  },
+  {
+    id: "sup-7b",
+    grade: "7° Básico",
+    level: "Enseñanza Básica",
+    year: "2026",
+    includesReadingPlan: true,
+    url: UTILES_BASE_URL,
+  },
+  {
+    id: "sup-8b",
+    grade: "8° Básico",
+    level: "Enseñanza Básica",
+    year: "2026",
+    includesReadingPlan: true,
+    url: UTILES_BASE_URL,
+  },
+  {
+    id: "sup-1m",
+    grade: "1° Medio",
+    level: "Enseñanza Media",
+    year: "2026",
+    includesReadingPlan: true,
+    url: UTILES_BASE_URL,
+  },
+  {
+    id: "sup-2m",
+    grade: "2° Medio",
+    level: "Enseñanza Media",
+    year: "2026",
+    includesReadingPlan: true,
+    url: UTILES_BASE_URL,
+  },
+  {
+    id: "sup-3m",
+    grade: "3° Medio",
+    level: "Enseñanza Media",
+    year: "2026",
+    includesReadingPlan: true,
+    url: UTILES_BASE_URL,
+  },
+  {
+    id: "sup-4m",
+    grade: "4° Medio",
+    level: "Enseñanza Media",
+    year: "2026",
+    includesReadingPlan: true,
+    url: UTILES_BASE_URL,
   },
 ];
