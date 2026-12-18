@@ -20,36 +20,46 @@
         "Aporte Centro General de Padres: $15.000 en efectivo al momento de matricular"
       ],
       "externalDocumentUrl": "https://drive.google.com/file/d/1BusiVRtrxC4DYipxrlSlcZce6dJdJP78/view?usp=sharing",
-      "externalDocumentLabel": "Descargar Circular de Matrículas 2027 (Google Drive)"
+      "externalDocumentLabel": "Descargar Circular de Matrículas 2027 (PDF)"
     },
     {
       "id": "news-petitorio-2026",
       "slug": "acta-resolucion-petitorio-estudiantes-2026",
-      "title": "Circular Informativa — Acta de Resolución al Petitorio de Estudiantes",
+      "title": "Circular Informativa — Acta de Resolución Petitorio Estudiantil 2026",
       "category": "Circular",
       "publishedAt": "2026-05-19",
       "featured": true,
-      "summary": "Publicación oficial del acta de acuerdos y resolución frente al petitorio presentado por la comunidad estudiantil.",
+      "summary": "Acuerdos entre Dirección, Convivencia Escolar y representantes estudiantiles con implementación fijada para julio de 2026.",
       "content": [
-        "Informamos a padres, apoderados, estudiantes y funcionarios que se encuentra disponible el Acta de Resolución al Petitorio de Estudiantes correspondiente al primer semestre 2026.",
-        "El documento detalla los compromisos institucionales, plazos de seguimiento y mesas de trabajo acordadas junto a los representantes estudiantiles."
+        "En Santiago, a 19 de mayo de 2026, siendo las 8:45 horas, se reunieron Dirección y el Equipo de Convivencia Escolar con la finalidad de dar respuesta al petitorio presentado por los estudiantes del establecimiento.",
+        "Luego de las conversaciones sostenidas entre las partes involucradas, el análisis de las solicitudes planteadas y considerando el bienestar de la comunidad educativa, se acordó acoger y dar respuesta a los requerimientos realizados por los estudiantes, estableciendo las fechas correspondientes para el cumplimiento y desarrollo de los acuerdos adoptados, los cuales se implementarán durante el mes de julio del año 2026.",
+        "Los acuerdos establecidos serán comunicados oportunamente a los cursos y estamentos involucrados, con el propósito de asegurar su correcta implementación y seguimiento.",
+        "Se dejó constancia de que el diálogo se desarrolló en un ambiente de respeto y colaboración, privilegiando la participación estudiantil y la sana convivencia escolar. El acta fue suscrita por Dirección, Inspectoría General, Convivencia Escolar y representantes estudiantiles de 7° Básico a IV° Medio."
       ],
       "highlights": [
-        "Acuerdos de convivencia e infraestructura escolar",
-        "Seguimiento conjunto entre Dirección y representantes estudiantiles"
+        "Reunión oficial realizada el 19 de mayo de 2026 junto a representantes estudiantiles",
+        "Acuerdos acogidos con implementación programada para julio de 2026",
+        "Seguimiento conjunto entre Dirección, Convivencia Escolar y cursos involucrados"
       ]
     },
     {
       "id": "news-gratuidad-2026",
       "slug": "comunicado-gratuidad-2026",
-      "title": "Comunicado Importante — Información sobre Gratuidad 2026",
+      "title": "Informativo Oficial — Colegio Monteverde pasa a Gratuidad Total 2026",
       "category": "Circular",
-      "publishedAt": "2026-05-06",
+      "publishedAt": "2026-05-02",
       "featured": true,
-      "summary": "Comunicado oficial de la Fundación Educacional Monteverde dirigido a padres y apoderados respecto al proceso de Gratuidad 2026.",
+      "summary": "El Ministerio de Educación aprobó la solicitud de gratuidad total: desde 2026 Colegio Monteverde es un establecimiento particular subvencionado gratuito.",
       "content": [
-        "Estimados padres y apoderados: compartimos el comunicado oficial sobre el estado y alcance de la Gratuidad para el periodo escolar 2026.",
-        "Invitamos a las familias a revisar periódicamente los canales oficiales del colegio y mantener actualizados sus datos de contacto en FullCollege para recibir novedades oportunas."
+        "Peñalolén, 2 de mayo de 2026 — Estimada Comunidad Escolar: en diciembre del año recién pasado informábamos que habíamos iniciado el trámite ante el Ministerio de Educación con el fin de obtener la gratuidad total, beneficiando a la totalidad de las familias de nuestra comunidad escolar y liberándolas de todo pago.",
+        "Al respecto, nos es muy grato informar que se ha recibido la respuesta positiva desde el Ministerio de Educación a nuestra solicitud. Por lo tanto, a partir de este año, Colegio Monteverde deja de ser un establecimiento particular subvencionado con financiamiento compartido y pasa a ser un colegio particular subvencionado gratuito, financiado exclusivamente con aportes del Estado de Chile.",
+        "Dejamos claro también que a la fecha existen apoderados con deudas por el servicio prestado en años anteriores. Estas deudas no prescriben, por lo que esperamos a la mayor brevedad regularicen esta situación.",
+        "En nuestra calidad de fundadores de Colegio Monteverde, reiteramos nuestro compromiso de ofrecer a todas nuestras familias el mejor servicio educacional, reconociéndolo como un derecho que debe ser cuidado y desarrollado en el mejor ambiente. Firman Gladys Castillo Aravena (Directora Académica) y Luis Ismael Mella Barrera (Director Administrativo)."
+      ],
+      "highlights": [
+        "Aprobación oficial del Ministerio de Educación para Gratuidad Total desde 2026",
+        "Colegio Monteverde pasa a ser particular subvencionado gratuito (sin cobro de mensualidad)",
+        "Regularización vigente únicamente para deudas de años anteriores"
       ]
     },
     {

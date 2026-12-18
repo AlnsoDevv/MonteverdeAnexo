@@ -3,8 +3,17 @@ import path from "node:path";
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin/session";
-import { contentRepository } from "@/lib/content/repository";
-import type { CalendarEvent, NewsItem } from "@/lib/content/types";
+import { getSchoolPhotos } from "@/lib/content/gallery";
+import {
+  contentRepository,
+  type StoredGalleryPhoto,
+} from "@/lib/content/repository";
+import type {
+  CalendarEvent,
+  InstitutionalDocument,
+  NewsItem,
+  SupplyListItem,
+} from "@/lib/content/types";
 
 export const runtime = "nodejs";
 
@@ -24,7 +33,8 @@ function getStorageMode(): "github" | "local" | "demo-readonly" {
   return "demo-readonly";
 }
 
-function isSafeExternalUrl(url: string): boolean {
+function isSafeUrl(url: string, allowRelative = false): boolean {
+  if (allowRelative && url.startsWith("/")) return true;
   try {
     const parsed = new URL(url);
     return parsed.protocol === "https:" || parsed.protocol === "http:";
@@ -47,7 +57,6 @@ async function saveToGitHub(jsonContent: string): Promise<void> {
     "Content-Type": "application/json",
   };
 
-  // Obtener el SHA actual del archivo en GitHub
   const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
     headers,
     cache: "no-store",
@@ -79,10 +88,24 @@ export async function GET() {
     return NextResponse.json({ error: "No autorizado." }, { status: 401 });
   }
 
+  const storedPhotos = contentRepository.getStoredGalleryPhotos();
+  const galleryPhotos: StoredGalleryPhoto[] =
+    storedPhotos && storedPhotos.length > 0
+      ? storedPhotos
+      : getSchoolPhotos().map((p, idx) => ({
+          id: `photo-${idx + 1}`,
+          src: p.src,
+          title: p.title,
+          alt: p.alt,
+        }));
+
   return NextResponse.json(
     {
       news: contentRepository.getNews(),
       calendarEvents: contentRepository.getCalendarEvents(),
+      documents: contentRepository.getDocuments(),
+      supplyLists: contentRepository.getSupplyLists(),
+      galleryPhotos,
       storageMode: getStorageMode(),
     },
     { headers: { "Cache-Control": "no-store" } }
@@ -94,19 +117,29 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "No autorizado." }, { status: 401 });
   }
 
-  let body: { news?: NewsItem[]; calendarEvents?: CalendarEvent[] };
+  let body: {
+    news?: NewsItem[];
+    calendarEvents?: CalendarEvent[];
+    documents?: InstitutionalDocument[];
+    supplyLists?: SupplyListItem[];
+    galleryPhotos?: StoredGalleryPhoto[];
+  };
+
   try {
-    body = (await request.json()) as {
-      news?: NewsItem[];
-      calendarEvents?: CalendarEvent[];
-    };
+    body = (await request.json()) as typeof body;
   } catch {
     return NextResponse.json({ error: "JSON inválido." }, { status: 400 });
   }
 
-  if (!Array.isArray(body.news) || !Array.isArray(body.calendarEvents)) {
+  if (
+    !Array.isArray(body.news) ||
+    !Array.isArray(body.calendarEvents) ||
+    !Array.isArray(body.documents) ||
+    !Array.isArray(body.supplyLists) ||
+    !Array.isArray(body.galleryPhotos)
+  ) {
     return NextResponse.json(
-      { error: "Faltan listas válidas de noticias o calendario." },
+      { error: "Faltan colecciones válidas para guardar." },
       { status: 400 }
     );
   }
@@ -121,11 +154,44 @@ export async function POST(request: Request) {
     if (
       item.externalDocumentUrl &&
       item.externalDocumentUrl.trim().length > 0 &&
-      !isSafeExternalUrl(item.externalDocumentUrl.trim())
+      !isSafeUrl(item.externalDocumentUrl.trim(), true)
     ) {
       return NextResponse.json(
         {
-          error: `El enlace del documento en "${item.title}" debe comenzar con https://`,
+          error: `El enlace en "${item.title}" debe ser un PDF subido (/docs/...) o comenzar con https://`,
+        },
+        { status: 400 }
+      );
+    }
+  }
+
+  for (const doc of body.documents) {
+    if (!doc.title?.trim() || !isSafeUrl(doc.url?.trim() ?? "", true)) {
+      return NextResponse.json(
+        {
+          error: `El reglamento "${doc.title || "sin título"}" necesita un PDF subido o un enlace válido.`,
+        },
+        { status: 400 }
+      );
+    }
+  }
+
+  for (const sup of body.supplyLists) {
+    if (!sup.grade?.trim() || !isSafeUrl(sup.url?.trim() ?? "", true)) {
+      return NextResponse.json(
+        {
+          error: `La lista de útiles de "${sup.grade || "sin curso"}" necesita un PDF subido o un enlace válido.`,
+        },
+        { status: 400 }
+      );
+    }
+  }
+
+  for (const photo of body.galleryPhotos) {
+    if (!photo.title?.trim() || !isSafeUrl(photo.src?.trim() ?? "", true)) {
+      return NextResponse.json(
+        {
+          error: `La fotografía "${photo.title || "sin título"}" necesita una imagen válida.`,
         },
         { status: 400 }
       );
@@ -133,7 +199,13 @@ export async function POST(request: Request) {
   }
 
   const serialized = JSON.stringify(
-    { news: body.news, calendarEvents: body.calendarEvents },
+    {
+      news: body.news,
+      calendarEvents: body.calendarEvents,
+      documents: body.documents,
+      supplyLists: body.supplyLists,
+      galleryPhotos: body.galleryPhotos,
+    },
     null,
     2
   );
@@ -162,11 +234,13 @@ export async function POST(request: Request) {
       fs.writeFileSync(storePath, `${serialized}\n`, "utf-8");
       revalidatePath("/");
       revalidatePath("/noticias");
+      revalidatePath("/documentos");
+      revalidatePath("/colegio");
       return NextResponse.json({
         ok: true,
         mode,
         message:
-          "Cambios guardados en cms-store.json. Ya están visibles en el sitio web.",
+          "Cambios guardados en cms-store.json. Ya están visibles en todo el sitio web.",
       });
     }
 

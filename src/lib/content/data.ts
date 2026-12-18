@@ -47,10 +47,10 @@ export const ANNOUNCEMENTS: AnnouncementItem[] = [
   },
   {
     id: "ann-gratuidad-2026",
-    label: "Circular",
-    text: "Comunicado importante sobre Gratuidad 2026 para familias y apoderados",
+    label: "Gratuidad",
+    text: "Colegio Monteverde es establecimiento gratuito desde 2026 — Lee el comunicado oficial",
     href: "/noticias/comunicado-gratuidad-2026",
-    variant: "info",
+    variant: "urgent",
   },
   {
     id: "ann-protocolos",
@@ -88,7 +88,7 @@ export const CAMPUSES: CampusLocation[] = [
     id: "sede-caburga",
     name: "Sede Caburga",
     subtitle: "Peñalolén · Atención Académica y Secretaría",
-    address: "Peñalolén, Santiago",
+    address: "Caburga #1845, Peñalolén, Santiago",
     schedule: "Lunes a Viernes: 08:00 – 12:30 hrs y 14:00 – 17:30 hrs",
     phones: [
       { label: "Secretaría", display: "+56 2 2279 1511", href: "tel:+56222791511" },
@@ -174,7 +174,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     ],
     externalDocumentUrl:
       "https://drive.google.com/file/d/1BusiVRtrxC4DYipxrlSlcZce6dJdJP78/view?usp=sharing",
-    externalDocumentLabel: "Descargar Circular de Matrículas 2027 (Google Drive)",
+    externalDocumentLabel: "Descargar Circular de Matrículas 2027 (PDF)",
   },
   {
     id: "news-petitorio-2026",
@@ -569,9 +569,9 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: "faq-becas",
     category: "Pagos y Becas",
-    question: "¿Cómo puedo consultar sobre becas o Gratuidad?",
+    question: "¿El Colegio Monteverde cuenta con Gratuidad?",
     answer:
-      "Para consultas de postulación a becas puedes escribir a postulacionesbecas@colegiomonteverde.cl. Además, puedes revisar el comunicado oficial de Gratuidad 2026 en la sección Circulares y Noticias.",
+      "Sí. Tras la aprobación oficial del Ministerio de Educación informada el 2 de mayo de 2026, Colegio Monteverde pasó a ser un establecimiento particular subvencionado gratuito, financiado exclusivamente con aportes del Estado. La cuenta corriente institucional permanece habilitada para regularizar saldos pendientes de años anteriores.",
   },
   {
     id: "faq-sae",
@@ -758,7 +758,7 @@ export const DIRECTIVOS: DirectorContact[] = [
   },
   {
     id: "dir-luis",
-    name: "Luis Mella Barrera",
+    name: "Luis Ismael Mella Barrera",
     role: "Director Administrativo",
     initials: "LM",
   },

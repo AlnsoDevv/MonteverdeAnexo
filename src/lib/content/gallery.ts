@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { contentRepository } from "./repository";
 
 export interface GalleryPhoto {
   filename: string;
@@ -109,6 +110,18 @@ function scanDirectory(dirPath: string, urlPrefix: string): GalleryPhoto[] {
  * Prioriza las fotos reales agregadas por el usuario sobre las de apoyo generadas.
  */
 export function getSchoolPhotos(): GalleryPhoto[] {
+  const stored = contentRepository.getStoredGalleryPhotos();
+  if (stored && stored.length > 0) {
+    return stored.map((item) => ({
+      filename: item.id,
+      src: item.src,
+      alt: item.alt || `Colegio Monteverde — ${item.title}`,
+      title: item.title,
+      subtitle: "Colegio Monteverde · Peñalolén",
+      isUserUploaded: true,
+    }));
+  }
+
   const root = process.cwd();
   const fromPublic = scanDirectory(path.join(root, "public", "images"), "/images");
   const fromRootImages = scanDirectory(path.join(root, "images"), "/api/campus-photo");

@@ -1,8 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { FileText, Search, X } from "lucide-react";
+import { FileDown, FileText, Search, X } from "lucide-react";
 import { OfficialDocIcon } from "@/components/BrandIcons";
+import { toPdfDownloadUrl } from "@/lib/content/repository";
 import type { DocumentCategory, InstitutionalDocument } from "@/lib/content/types";
 
 interface DocumentsExplorerProps {
@@ -188,13 +189,19 @@ export function DocumentsExplorer({ documents }: DocumentsExplorerProps) {
 
               <div className="mt-5 border-t border-slate-100 pt-4">
                 <a
-                  href={doc.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Abrir documento oficial: ${doc.title}`}
-                  className="inline-flex items-center text-sm font-semibold text-brand-700 hover:text-brand-900"
+                  href={toPdfDownloadUrl(doc.url)}
+                  target={doc.url.startsWith("/docs/") ? undefined : "_blank"}
+                  rel={
+                    doc.url.startsWith("/docs/")
+                      ? undefined
+                      : "noopener noreferrer"
+                  }
+                  download={doc.url.startsWith("/docs/") ? true : undefined}
+                  aria-label={`Descargar PDF: ${doc.title}`}
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:text-brand-900"
                 >
-                  <span>Abrir documento oficial (PDF / Drive)</span>
+                  <FileDown className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>Descargar PDF</span>
                 </a>
               </div>
             </article>

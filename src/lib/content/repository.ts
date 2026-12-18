@@ -26,13 +26,22 @@ import type {
   SupplyListItem,
 } from "./types";
 
-interface CmsStoreData {
-  news: NewsItem[];
-  calendarEvents: CalendarEvent[];
+export interface StoredGalleryPhoto {
+  id: string;
+  src: string;
+  title: string;
+  alt: string;
 }
 
-function readStore(): CmsStoreData {
-  // En desarrollo/servidor Node, leemos el JSON más reciente si existe en disco
+export interface CmsStoreData {
+  news: NewsItem[];
+  calendarEvents: CalendarEvent[];
+  documents?: InstitutionalDocument[];
+  supplyLists?: SupplyListItem[];
+  galleryPhotos?: StoredGalleryPhoto[];
+}
+
+export function readCmsStore(): CmsStoreData {
   if (typeof window === "undefined") {
     try {
       // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -59,8 +68,8 @@ function readStore(): CmsStoreData {
 
 /**
  * Capa de repositorio desacoplada (CMS-ready).
- * Lee Circulares/Noticias y Calendario desde `cms-store.json` (actualizable desde `/admin`
- * en local o vía GitHub API en producción sin necesidad de base de datos).
+ * Lee Circulares, Calendario, Reglamentos, Listas de Útiles y Galería desde `cms-store.json`
+ * (actualizable desde `/admin` en local o vía GitHub API en Vercel sin base de datos).
  */
 export const contentRepository = {
   getSiteInfo: () => SITE_INFO,
@@ -70,19 +79,23 @@ export const contentRepository = {
   getAdmissionSteps: (): AdmissionStep[] => ADMISSION_STEPS,
   getAdmissionDocumentsRequired: (): string[] => ADMISSION_DOCUMENTS_REQUIRED,
   getNews: (): NewsItem[] =>
-    [...readStore().news].sort((a, b) =>
+    [...readCmsStore().news].sort((a, b) =>
       b.publishedAt.localeCompare(a.publishedAt)
     ),
   getFeaturedNews: (limit = 3): NewsItem[] =>
     contentRepository.getNews().slice(0, limit),
   getNewsBySlug: (slug: string): NewsItem | undefined =>
-    readStore().news.find((item) => item.slug === slug),
-  getDocuments: (): InstitutionalDocument[] => DOCUMENTS,
+    readCmsStore().news.find((item) => item.slug === slug),
+  getDocuments: (): InstitutionalDocument[] =>
+    readCmsStore().documents ?? DOCUMENTS,
   getCommunityPosts: (): CommunityPost[] => COMMUNITY_POSTS,
   getFaqs: (): FaqItem[] => FAQ_ITEMS,
-  getCalendarEvents: (): CalendarEvent[] => readStore().calendarEvents,
-  getSupplyLists: (): SupplyListItem[] => SUPPLY_LISTS,
+  getCalendarEvents: (): CalendarEvent[] => readCmsStore().calendarEvents,
+  getSupplyLists: (): SupplyListItem[] =>
+    readCmsStore().supplyLists ?? SUPPLY_LISTS,
   getDirectivos: (): DirectorContact[] => DIRECTIVOS,
+  getStoredGalleryPhotos: (): StoredGalleryPhoto[] | undefined =>
+    readCmsStore().galleryPhotos,
 };
 
 export function formatChileanDate(isoDate: string): string {
@@ -93,4 +106,16 @@ export function formatChileanDate(isoDate: string): string {
     month: "long",
     year: "numeric",
   }).format(date);
+}
+
+/**
+ * Convierte enlaces de vista de Google Drive (/file/d/ID/view) en descarga directa de PDF,
+ * y mantiene intactas las rutas locales (/docs/...) y otros enlaces directos.
+ */
+export function toPdfDownloadUrl(url: string): string {
+  const match = url.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
+  if (match && match[1]) {
+    return `https://drive.google.com/uc?export=download&id=${match[1]}`;
+  }
+  return url;
 }

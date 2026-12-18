@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Mail, Search, Users, X } from "lucide-react";
 import {
   COORDINATION_TEAM,
@@ -53,20 +54,24 @@ function groupMembers(members: StaffMember[]): Record<string, StaffMember[]> {
 }
 
 export function CommunityDirectory() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState<CommunityTab>("profesores");
   const [query, setQuery] = useState("");
 
   useEffect(() => {
-    const syncFromHash = () => {
-      const hash = window.location.hash.replace("#", "") as CommunityTab;
-      if (TABS.some((t) => t.id === hash)) {
-        setActiveTab(hash);
-      }
-    };
-    syncFromHash();
-    window.addEventListener("hashchange", syncFromHash);
-    return () => window.removeEventListener("hashchange", syncFromHash);
-  }, []);
+    const param = searchParams.get("seccion") as CommunityTab | null;
+    if (param && TABS.some((t) => t.id === param)) {
+      setActiveTab(param);
+      setQuery("");
+      return;
+    }
+    const hash = window.location.hash.replace("#", "") as CommunityTab;
+    if (TABS.some((t) => t.id === hash)) {
+      setActiveTab(hash);
+      setQuery("");
+    }
+  }, [searchParams]);
 
   const currentMembers = useMemo(() => {
     const list =
@@ -115,7 +120,9 @@ export function CommunityDirectory() {
                 onClick={() => {
                   setActiveTab(tab.id);
                   setQuery("");
-                  window.history.replaceState(null, "", `#${tab.id}`);
+                  router.replace(`/comunidad?seccion=${tab.id}`, {
+                    scroll: false,
+                  });
                 }}
                 className={`rounded-md px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
                   active

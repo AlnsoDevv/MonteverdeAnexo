@@ -41,10 +41,10 @@ export function BankAccountCard({ bankAccount }: BankAccountCardProps) {
           </div>
           <div>
             <h3 className="font-display text-lg font-bold text-slate-950">
-              Pago de Mensualidades
+              Cuenta Institucional · Regularización de Mensualidades
             </h3>
             <p className="text-sm text-slate-600">
-              Transferencia electrónica a cuenta oficial
+              Transferencia electrónica para regularización de saldos de años anteriores (desde 2026 el colegio es gratuito)
             </p>
           </div>
         </div>

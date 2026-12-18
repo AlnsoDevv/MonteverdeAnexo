@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Calendar, CheckCircle2, FileDown } from "lucide-react";
-import { contentRepository, formatChileanDate } from "@/lib/content/repository";
+import {
+  contentRepository,
+  formatChileanDate,
+  toPdfDownloadUrl,
+} from "@/lib/content/repository";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -108,14 +112,27 @@ export default async function NoticiaDetailPage({ params }: PageProps) {
           {item.externalDocumentUrl && (
             <div className="pt-2">
               <a
-                href={item.externalDocumentUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={toPdfDownloadUrl(item.externalDocumentUrl)}
+                target={
+                  item.externalDocumentUrl.startsWith("/docs/")
+                    ? undefined
+                    : "_blank"
+                }
+                rel={
+                  item.externalDocumentUrl.startsWith("/docs/")
+                    ? undefined
+                    : "noopener noreferrer"
+                }
+                download={
+                  item.externalDocumentUrl.startsWith("/docs/")
+                    ? true
+                    : undefined
+                }
                 className="inline-flex items-center gap-2 rounded-full bg-brand-700 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-800 transition-colors"
               >
                 <FileDown className="h-4 w-4" aria-hidden="true" />
                 <span>
-                  {item.externalDocumentLabel ?? "Abrir documento adjunto"}
+                  {item.externalDocumentLabel ?? "Descargar documento PDF"}
                 </span>
               </a>
             </div>

@@ -76,9 +76,10 @@ export function NewsExplorer({ items }: NewsExplorerProps) {
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {filtered.map((item) => (
-          <article
+          <Link
             key={item.id}
-            className="flex flex-col justify-between rounded-md border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md"
+            href={`/noticias/${item.slug}`}
+            className="group flex flex-col justify-between rounded-md border border-slate-200 bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-700"
           >
             <div>
               <div className="flex items-center justify-between gap-2 text-xs">
@@ -91,13 +92,8 @@ export function NewsExplorer({ items }: NewsExplorerProps) {
                 </span>
               </div>
 
-              <h2 className="mt-4 font-display text-lg font-bold leading-snug text-slate-950">
-                <Link
-                  href={`/noticias/${item.slug}`}
-                  className="hover:text-brand-700 transition-colors"
-                >
-                  {item.title}
-                </Link>
+              <h2 className="mt-4 font-display text-lg font-bold leading-snug text-slate-950 group-hover:text-brand-700 transition-colors">
+                {item.title}
               </h2>
 
               <p className="mt-2.5 text-sm leading-relaxed text-slate-600">
@@ -106,14 +102,11 @@ export function NewsExplorer({ items }: NewsExplorerProps) {
             </div>
 
             <div className="mt-6 border-t border-slate-100 pt-4">
-              <Link
-                href={`/noticias/${item.slug}`}
-                className="inline-flex items-center text-sm font-semibold text-brand-700 hover:text-brand-900"
-              >
-                <span>Leer comunicado completo</span>
-              </Link>
+              <span className="inline-flex items-center text-sm font-semibold text-brand-700 group-hover:text-brand-900">
+                Leer comunicado completo
+              </span>
             </div>
-          </article>
+          </Link>
         ))}
       </div>
     </div>

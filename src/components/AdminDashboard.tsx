@@ -1,28 +1,37 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import Link from "next/link";
 import {
+  BookOpen,
   CalendarDays,
   CheckCircle2,
   FileText,
   HelpCircle,
+  Image as ImageIcon,
   Lock,
   LogOut,
   Pencil,
   Plus,
   Save,
+  Shield,
   Trash2,
+  Upload,
 } from "lucide-react";
 import { SchoolCrest } from "@/components/SchoolCrest";
+import type { StoredGalleryPhoto } from "@/lib/content/repository";
 import type {
   CalendarCategory,
   CalendarEvent,
+  DocumentCategory,
+  InstitutionalDocument,
   NewsCategory,
   NewsItem,
+  SchoolLevel,
+  SupplyListItem,
 } from "@/lib/content/types";
 
-type ActiveTab = "news" | "calendar";
+type ActiveTab = "news" | "calendar" | "documents" | "supplies" | "gallery";
 
 const NEWS_CATEGORIES: NewsCategory[] = [
   "Circular",
@@ -36,6 +45,19 @@ const CALENDAR_CATEGORIES: CalendarCategory[] = [
   "Admisión",
   "Vacaciones",
   "Comunidad",
+];
+
+const DOCUMENT_CATEGORIES: DocumentCategory[] = [
+  "Protocolos",
+  "Reglamento Interno",
+  "Planes Institucionales",
+  "Proyecto Educativo (PEI)",
+];
+
+const SCHOOL_LEVELS: SchoolLevel[] = [
+  "Educación Parvularia",
+  "Enseñanza Básica",
+  "Enseñanza Media",
 ];
 
 const MONTHS = [
@@ -73,6 +95,10 @@ export function AdminDashboard() {
   const [activeTab, setActiveTab] = useState<ActiveTab>("news");
   const [news, setNews] = useState<NewsItem[]>([]);
   const [calendarEvents, setCalendarEvents] = useState<CalendarEvent[]>([]);
+  const [documents, setDocuments] = useState<InstitutionalDocument[]>([]);
+  const [supplyLists, setSupplyLists] = useState<SupplyListItem[]>([]);
+  const [galleryPhotos, setGalleryPhotos] = useState<StoredGalleryPhoto[]>([]);
+
   const [storageMode, setStorageMode] = useState<string>("local");
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -81,7 +107,7 @@ export function AdminDashboard() {
     text: string;
   } | null>(null);
 
-  // Estado formulario Circular / Noticia
+  // --- Estado formulario Circulares / Noticias ---
   const [editingNewsId, setEditingNewsId] = useState<string | null>(null);
   const [showNewsForm, setShowNewsForm] = useState(false);
   const [newsTitle, setNewsTitle] = useState("");
@@ -94,7 +120,7 @@ export function AdminDashboard() {
   const [newsDocUrl, setNewsDocUrl] = useState("");
   const [newsDocLabel, setNewsDocLabel] = useState("");
 
-  // Estado formulario Calendario
+  // --- Estado formulario Calendario ---
   const [editingCalId, setEditingCalId] = useState<string | null>(null);
   const [showCalForm, setShowCalForm] = useState(false);
   const [calDayLabel, setCalDayLabel] = useState("");
@@ -103,16 +129,50 @@ export function AdminDashboard() {
   const [calTitle, setCalTitle] = useState("");
   const [calDesc, setCalDesc] = useState("");
 
+  // --- Estado formulario Reglamentos / Protocolos ---
+  const [editingDocId, setEditingDocId] = useState<string | null>(null);
+  const [showDocForm, setShowDocForm] = useState(false);
+  const [docCode, setDocCode] = useState("");
+  const [docTitle, setDocTitle] = useState("");
+  const [docCategory, setDocCategory] =
+    useState<DocumentCategory>("Protocolos");
+  const [docDesc, setDocDesc] = useState("");
+  const [docUrl, setDocUrl] = useState("");
+  const [docYear, setDocYear] = useState("2026");
+  const [docTags, setDocTags] = useState("");
+
+  // --- Estado formulario Listas de Útiles ---
+  const [editingSupId, setEditingSupId] = useState<string | null>(null);
+  const [showSupForm, setShowSupForm] = useState(false);
+  const [supGrade, setSupGrade] = useState("");
+  const [supLevel, setSupLevel] = useState<SchoolLevel>("Enseñanza Básica");
+  const [supYear, setSupYear] = useState("2026");
+  const [supReading, setSupReading] = useState(true);
+  const [supUrl, setSupUrl] = useState("");
+
+  // --- Estado formulario Galería de Fotos ---
+  const [showPhotoForm, setShowPhotoForm] = useState(false);
+  const [photoTitle, setPhotoTitle] = useState("");
+  const [photoSrc, setPhotoSrc] = useState("");
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const [uploadingPdf, setUploadingPdf] = useState(false);
+
   const loadContent = async () => {
     const res = await fetch("/api/admin/content", { cache: "no-store" });
     if (res.ok) {
       const data = (await res.json()) as {
         news: NewsItem[];
         calendarEvents: CalendarEvent[];
+        documents: InstitutionalDocument[];
+        supplyLists: SupplyListItem[];
+        galleryPhotos: StoredGalleryPhoto[];
         storageMode: string;
       };
       setNews(data.news);
       setCalendarEvents(data.calendarEvents);
+      setDocuments(data.documents);
+      setSupplyLists(data.supplyLists);
+      setGalleryPhotos(data.galleryPhotos);
       setStorageMode(data.storageMode);
       setHasUnsavedChanges(false);
     }
@@ -170,7 +230,13 @@ export function AdminDashboard() {
       const res = await fetch("/api/admin/content", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ news, calendarEvents }),
+        body: JSON.stringify({
+          news,
+          calendarEvents,
+          documents,
+          supplyLists,
+          galleryPhotos,
+        }),
       });
       const data = (await res.json()) as { message?: string; error?: string };
       if (!res.ok) {
@@ -190,7 +256,7 @@ export function AdminDashboard() {
     }
   };
 
-  // --- Handlers Circulares / Noticias ---
+  // --- Handlers Circulares ---
   const openNewNewsForm = () => {
     setEditingNewsId(null);
     setNewsTitle("");
@@ -226,11 +292,9 @@ export function AdminDashboard() {
 
     const newItem: NewsItem = {
       id: editingNewsId ?? `news-${Date.now()}`,
-      slug:
-        editingNewsId
-          ? news.find((n) => n.id === editingNewsId)?.slug ??
-            slugify(newsTitle)
-          : `${slugify(newsTitle)}-${newsDate.slice(0, 4)}`,
+      slug: editingNewsId
+        ? news.find((n) => n.id === editingNewsId)?.slug ?? slugify(newsTitle)
+        : `${slugify(newsTitle)}-${newsDate.slice(0, 4)}`,
       title: newsTitle.trim(),
       category: newsCategory,
       publishedAt: newsDate,
@@ -240,27 +304,17 @@ export function AdminDashboard() {
         ? {
             externalDocumentUrl: newsDocUrl.trim(),
             externalDocumentLabel:
-              newsDocLabel.trim() || "Descargar documento oficial (Google Drive)",
+              newsDocLabel.trim() || "Descargar documento PDF",
           }
         : {}),
     };
 
-    if (editingNewsId) {
-      setNews((prev) =>
-        prev.map((item) => (item.id === editingNewsId ? newItem : item))
-      );
-    } else {
-      setNews((prev) => [newItem, ...prev]);
-    }
-
+    setNews((prev) =>
+      editingNewsId
+        ? prev.map((item) => (item.id === editingNewsId ? newItem : item))
+        : [newItem, ...prev]
+    );
     setShowNewsForm(false);
-    setHasUnsavedChanges(true);
-    setFeedback(null);
-  };
-
-  const deleteNewsItem = (item: NewsItem) => {
-    if (!window.confirm(`¿Seguro que deseas eliminar "${item.title}"?`)) return;
-    setNews((prev) => prev.filter((n) => n.id !== item.id));
     setHasUnsavedChanges(true);
   };
 
@@ -297,25 +351,197 @@ export function AdminDashboard() {
       title: calTitle.trim(),
       description: calDesc.trim(),
     };
-
-    if (editingCalId) {
-      setCalendarEvents((prev) =>
-        prev.map((ev) => (ev.id === editingCalId ? newEv : ev))
-      );
-    } else {
-      setCalendarEvents((prev) => [...prev, newEv]);
-    }
-
+    setCalendarEvents((prev) =>
+      editingCalId
+        ? prev.map((ev) => (ev.id === editingCalId ? newEv : ev))
+        : [...prev, newEv]
+    );
     setShowCalForm(false);
     setHasUnsavedChanges(true);
+  };
+
+  // --- Handlers Reglamentos / Protocolos ---
+  const openNewDocForm = () => {
+    setEditingDocId(null);
+    setDocCode("Anexo XIX");
+    setDocTitle("");
+    setDocCategory("Protocolos");
+    setDocDesc("");
+    setDocUrl("");
+    setDocYear("2026");
+    setDocTags("");
+    setShowDocForm(true);
     setFeedback(null);
   };
 
-  const deleteCalEvent = (ev: CalendarEvent) => {
-    if (!window.confirm(`¿Seguro que deseas eliminar la fecha "${ev.title}"?`)) {
-      return;
+  const openEditDocForm = (doc: InstitutionalDocument) => {
+    setEditingDocId(doc.id);
+    setDocCode(doc.code);
+    setDocTitle(doc.title);
+    setDocCategory(doc.category);
+    setDocDesc(doc.description);
+    setDocUrl(doc.url);
+    setDocYear(doc.updatedYear);
+    setDocTags(doc.tags.join(", "));
+    setShowDocForm(true);
+    setFeedback(null);
+  };
+
+  const submitDocForm = (e: FormEvent) => {
+    e.preventDefault();
+    const parsedTags = docTags
+      .split(",")
+      .map((t) => t.trim().toLowerCase())
+      .filter(Boolean);
+
+    const newDoc: InstitutionalDocument = {
+      id: editingDocId ?? `doc-${Date.now()}`,
+      code: docCode.trim() || "Documento",
+      title: docTitle.trim(),
+      category: docCategory,
+      description: docDesc.trim(),
+      url: docUrl.trim(),
+      updatedYear: docYear.trim() || "2026",
+      tags: parsedTags.length > 0 ? parsedTags : [docCategory.toLowerCase()],
+    };
+
+    setDocuments((prev) =>
+      editingDocId
+        ? prev.map((d) => (d.id === editingDocId ? newDoc : d))
+        : [newDoc, ...prev]
+    );
+    setShowDocForm(false);
+    setHasUnsavedChanges(true);
+  };
+
+  // --- Handlers Listas de Útiles ---
+  const openNewSupForm = () => {
+    setEditingSupId(null);
+    setSupGrade("");
+    setSupLevel("Enseñanza Básica");
+    setSupYear("2026");
+    setSupReading(true);
+    setSupUrl("");
+    setShowSupForm(true);
+    setFeedback(null);
+  };
+
+  const openEditSupForm = (item: SupplyListItem) => {
+    setEditingSupId(item.id);
+    setSupGrade(item.grade);
+    setSupLevel(item.level);
+    setSupYear(item.year);
+    setSupReading(item.includesReadingPlan);
+    setSupUrl(item.url);
+    setShowSupForm(true);
+    setFeedback(null);
+  };
+
+  const submitSupForm = (e: FormEvent) => {
+    e.preventDefault();
+    const newSup: SupplyListItem = {
+      id: editingSupId ?? `sup-${Date.now()}`,
+      grade: supGrade.trim(),
+      level: supLevel,
+      year: supYear.trim() || "2026",
+      includesReadingPlan: supReading,
+      url: supUrl.trim(),
+    };
+    setSupplyLists((prev) =>
+      editingSupId
+        ? prev.map((s) => (s.id === editingSupId ? newSup : s))
+        : [...prev, newSup]
+    );
+    setShowSupForm(false);
+    setHasUnsavedChanges(true);
+  };
+
+  // --- Subida directa de PDFs (sin Google Drive) ---
+  const handlePdfUpload = async (
+    e: ChangeEvent<HTMLInputElement>,
+    onUploaded: (url: string, filename: string) => void
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingPdf(true);
+    setFeedback(null);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      const res = await fetch("/api/admin/upload", {
+        method: "POST",
+        body: formData,
+      });
+      const data = (await res.json()) as {
+        src?: string;
+        filename?: string;
+        error?: string;
+      };
+      if (!res.ok || !data.src) {
+        setFeedback({
+          type: "error",
+          text: data.error ?? "No se pudo subir el PDF.",
+        });
+        return;
+      }
+      onUploaded(data.src, file.name);
+      setFeedback({
+        type: "success",
+        text: `PDF "${file.name}" subido correctamente. Presiona "Aplicar/Agregar" y luego "Guardar y Publicar".`,
+      });
+    } finally {
+      setUploadingPdf(false);
+      e.target.value = "";
     }
-    setCalendarEvents((prev) => prev.filter((item) => item.id !== ev.id));
+  };
+
+  // --- Handlers Galería de Fotos ---
+  const handleFileUpload = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingPhoto(true);
+    setFeedback(null);
+    try {
+      const formData = new FormData();
+      formData.append("file", file);
+      const res = await fetch("/api/admin/upload", {
+        method: "POST",
+        body: formData,
+      });
+      const data = (await res.json()) as { src?: string; error?: string };
+      if (!res.ok || !data.src) {
+        setFeedback({
+          type: "error",
+          text: data.error ?? "No se pudo subir la imagen.",
+        });
+        return;
+      }
+      setPhotoSrc(data.src);
+      if (!photoTitle.trim()) {
+        setPhotoTitle(file.name.replace(/\.[^/.]+$/, "").replace(/[-_]+/g, " "));
+      }
+      setFeedback({
+        type: "success",
+        text: "Fotografía subida. Haz clic en 'Agregar a la galería' y luego en 'Guardar y Publicar'.",
+      });
+    } finally {
+      setUploadingPhoto(false);
+    }
+  };
+
+  const submitPhotoForm = (e: FormEvent) => {
+    e.preventDefault();
+    if (!photoSrc.trim()) return;
+    const newPhoto: StoredGalleryPhoto = {
+      id: `photo-${Date.now()}`,
+      src: photoSrc.trim(),
+      title: photoTitle.trim() || "Fotografía Colegio Monteverde",
+      alt: `Colegio Monteverde — ${photoTitle.trim() || "Galería"}`,
+    };
+    setGalleryPhotos((prev) => [...prev, newPhoto]);
+    setPhotoTitle("");
+    setPhotoSrc("");
+    setShowPhotoForm(false);
     setHasUnsavedChanges(true);
   };
 
@@ -327,7 +553,6 @@ export function AdminDashboard() {
     );
   }
 
-  // Pantalla de inicio de sesión
   if (!authenticated) {
     return (
       <section className="mx-auto max-w-md px-4 py-16 sm:py-24">
@@ -386,18 +611,17 @@ export function AdminDashboard() {
     );
   }
 
-  // Panel principal autenticado
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8 space-y-8">
-      {/* Encabezado y barra de guardado */}
+      {/* Barra superior */}
       <div className="flex flex-col justify-between gap-4 rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:flex-row sm:items-center">
         <div>
           <h1 className="font-display text-2xl font-bold text-stone-950">
             Panel de Administración
           </h1>
           <p className="mt-1 text-sm text-stone-600">
-            Agrega o edita circulares, noticias y fechas del calendario escolar.
-            Al terminar, presiona <strong>Guardar y Publicar</strong>.
+            Administra circulares, calendario, reglamentos, listas de útiles y
+            galería. Al terminar, presiona <strong>Guardar y Publicar</strong>.
           </p>
         </div>
 
@@ -436,7 +660,6 @@ export function AdminDashboard() {
         </div>
       </div>
 
-      {/* Avisos de estado */}
       {feedback && (
         <div
           className={`flex items-center gap-2.5 rounded-md border px-4 py-3 text-sm font-semibold ${
@@ -454,40 +677,78 @@ export function AdminDashboard() {
 
       {storageMode === "demo-readonly" && (
         <div className="rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-950">
-          <strong>Modo vista previa en Vercel:</strong> puedes probar agregar,
-          editar y ordenar elementos aquí. Para activar el guardado permanente
-          sin base de datos en producción, agrega las variables{" "}
+          <strong>Modo vista previa en Vercel:</strong> para guardar cambios
+          permanentemente sin base de datos, agrega las variables{" "}
           <code>GITHUB_TOKEN</code>, <code>GITHUB_OWNER</code> y{" "}
           <code>GITHUB_REPO</code> en Vercel.
         </div>
       )}
 
-      {/* Pestañas principales */}
+      {/* 5 Pestañas */}
       <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-4">
         <button
           type="button"
           onClick={() => setActiveTab("news")}
-          className={`inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-bold transition-colors ${
+          className={`inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-xs font-bold sm:text-sm transition-colors ${
             activeTab === "news"
               ? "bg-brand-700 text-white"
               : "border border-slate-200 bg-white text-stone-700 hover:bg-slate-50"
           }`}
         >
           <FileText className="h-4 w-4" aria-hidden="true" />
-          <span>1. Circulares y Noticias ({news.length})</span>
+          <span>Circulares ({news.length})</span>
         </button>
 
         <button
           type="button"
           onClick={() => setActiveTab("calendar")}
-          className={`inline-flex items-center gap-2 rounded-md px-5 py-3 text-sm font-bold transition-colors ${
+          className={`inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-xs font-bold sm:text-sm transition-colors ${
             activeTab === "calendar"
               ? "bg-brand-700 text-white"
               : "border border-slate-200 bg-white text-stone-700 hover:bg-slate-50"
           }`}
         >
           <CalendarDays className="h-4 w-4" aria-hidden="true" />
-          <span>2. Fechas del Calendario ({calendarEvents.length})</span>
+          <span>Calendario ({calendarEvents.length})</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab("documents")}
+          className={`inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-xs font-bold sm:text-sm transition-colors ${
+            activeTab === "documents"
+              ? "bg-brand-700 text-white"
+              : "border border-slate-200 bg-white text-stone-700 hover:bg-slate-50"
+          }`}
+        >
+          <Shield className="h-4 w-4" aria-hidden="true" />
+          <span>Reglamentos ({documents.length})</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab("supplies")}
+          className={`inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-xs font-bold sm:text-sm transition-colors ${
+            activeTab === "supplies"
+              ? "bg-brand-700 text-white"
+              : "border border-slate-200 bg-white text-stone-700 hover:bg-slate-50"
+          }`}
+        >
+          <BookOpen className="h-4 w-4" aria-hidden="true" />
+          <span>Listas de Útiles ({supplyLists.length})</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setActiveTab("gallery")}
+          className={`inline-flex items-center gap-2 rounded-md px-4 py-2.5 text-xs font-bold sm:text-sm transition-colors ${
+            activeTab === "gallery"
+              ? "bg-brand-700 text-white"
+              : "border border-slate-200 bg-white text-stone-700 hover:bg-slate-50"
+          }`}
+        >
+          <ImageIcon className="h-4 w-4" aria-hidden="true" />
+          <span>Galería ({galleryPhotos.length})</span>
         </button>
       </div>
 
@@ -496,12 +757,12 @@ export function AdminDashboard() {
         <div className="space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-display text-xl font-bold text-stone-950">
-              Circulares y Noticias publicadas
+              Circulares y Noticias
             </h2>
             <button
               type="button"
               onClick={openNewNewsForm}
-              className="inline-flex items-center gap-2 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-800 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-800"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               <span>Nueva Circular / Noticia</span>
@@ -511,14 +772,11 @@ export function AdminDashboard() {
           {showNewsForm && (
             <form
               onSubmit={submitNewsForm}
-              className="rounded-md border-2 border-brand-700/30 bg-white p-6 shadow-sm space-y-5"
+              className="rounded-md border-2 border-brand-700/30 bg-white p-6 shadow-sm space-y-4"
             >
               <h3 className="font-display text-lg font-bold text-stone-950">
-                {editingNewsId
-                  ? "Editar Circular / Noticia"
-                  : "Crear nueva Circular / Noticia"}
+                {editingNewsId ? "Editar Circular" : "Nueva Circular / Noticia"}
               </h3>
-
               <div className="grid gap-4 sm:grid-cols-3">
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-bold text-stone-700">
@@ -529,11 +787,10 @@ export function AdminDashboard() {
                     required
                     value={newsTitle}
                     onChange={(e) => setNewsTitle(e.target.value)}
-                    placeholder="Ej. Circular Informativa — Reunión de Apoderados Marzo"
-                    className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3.5 py-2.5 text-sm focus:border-brand-700 focus:bg-white focus:outline-none"
+                    placeholder="Ej. Circular Informativa — Reunión de Apoderados"
+                    className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3.5 py-2 text-sm focus:border-brand-700 focus:bg-white focus:outline-none"
                   />
                 </div>
-
                 <div>
                   <label className="block text-xs font-bold text-stone-700">
                     Tipo *
@@ -543,7 +800,7 @@ export function AdminDashboard() {
                     onChange={(e) =>
                       setNewsCategory(e.target.value as NewsCategory)
                     }
-                    className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3.5 py-2.5 text-sm focus:border-brand-700 focus:bg-white focus:outline-none"
+                    className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3.5 py-2 text-sm focus:border-brand-700 focus:bg-white focus:outline-none"
                   >
                     {NEWS_CATEGORIES.map((cat) => (
                       <option key={cat} value={cat}>
@@ -564,71 +821,82 @@ export function AdminDashboard() {
                     required
                     value={newsDate}
                     onChange={(e) => setNewsDate(e.target.value)}
-                    className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3.5 py-2.5 text-sm focus:border-brand-700 focus:bg-white focus:outline-none"
+                    className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3.5 py-2 text-sm focus:border-brand-700 focus:bg-white focus:outline-none"
                   />
                 </div>
-
                 <div className="sm:col-span-2">
                   <label className="block text-xs font-bold text-stone-700">
-                    Resumen corto (se ve en portada y WhatsApp) *
+                    Resumen corto *
                   </label>
                   <input
                     type="text"
                     required
                     value={newsSummary}
                     onChange={(e) => setNewsSummary(e.target.value)}
-                    placeholder="Ej. Horarios y salas de la primera reunión de apoderados."
-                    className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3.5 py-2.5 text-sm focus:border-brand-700 focus:bg-white focus:outline-none"
+                    className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3.5 py-2 text-sm focus:border-brand-700 focus:bg-white focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-stone-700">
-                  Texto completo del comunicado (separa párrafos con Enter) *
+                  Texto completo *
                 </label>
                 <textarea
                   rows={4}
                   required
                   value={newsBody}
                   onChange={(e) => setNewsBody(e.target.value)}
-                  placeholder="Estimada comunidad educativa..."
-                  className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3.5 py-2.5 text-sm focus:border-brand-700 focus:bg-white focus:outline-none"
+                  className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3.5 py-2 text-sm focus:border-brand-700 focus:bg-white focus:outline-none"
                 />
               </div>
 
-              {/* Bloque guiado para adjuntar PDF vía Google Drive */}
               <div className="rounded-md border border-slate-200 bg-surface-50 p-4 space-y-3">
                 <p className="flex items-center gap-2 text-xs font-bold text-stone-800">
-                  <HelpCircle className="h-4 w-4 text-brand-700" aria-hidden="true" />
-                  <span>Adjuntar PDF (opcional, usando Google Drive del colegio)</span>
+                  <HelpCircle className="h-4 w-4 text-brand-700" />
+                  <span>Adjuntar PDF descargable (opcional, máx. 10 MB)</span>
                 </p>
-                <p className="text-xs text-stone-600">
-                  <strong>Paso 1:</strong> Sube el PDF a tu Google Drive ·{" "}
-                  <strong>Paso 2:</strong> Compartir →{" "}
-                  <em>&ldquo;Cualquier persona con el enlace&rdquo;</em> ·{" "}
-                  <strong>Paso 3:</strong> Pega el enlace abajo.
-                </p>
-
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <input
-                    type="url"
-                    value={newsDocUrl}
-                    onChange={(e) => setNewsDocUrl(e.target.value)}
-                    placeholder="https://drive.google.com/file/d/..."
-                    className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2 text-sm focus:border-brand-700 focus:outline-none"
-                  />
+                  <label className="flex cursor-pointer items-center justify-center gap-2 rounded-md border-2 border-dashed border-slate-300 bg-white px-4 py-2.5 text-xs font-semibold text-stone-700 hover:border-brand-700">
+                    <Upload className="h-4 w-4 text-brand-700" />
+                    <span>
+                      {uploadingPdf
+                        ? "Subiendo PDF..."
+                        : "Subir PDF desde mi PC"}
+                    </span>
+                    <input
+                      type="file"
+                      accept="application/pdf,.pdf"
+                      disabled={uploadingPdf}
+                      onChange={(e) =>
+                        handlePdfUpload(e, (url) => {
+                          setNewsDocUrl(url);
+                          if (!newsDocLabel.trim()) {
+                            setNewsDocLabel("Descargar Circular PDF");
+                          }
+                        })
+                      }
+                      className="sr-only"
+                    />
+                  </label>
                   <input
                     type="text"
                     value={newsDocLabel}
                     onChange={(e) => setNewsDocLabel(e.target.value)}
                     placeholder="Texto del botón (ej. Descargar Circular PDF)"
-                    className="w-full rounded-md border border-slate-300 bg-white px-3.5 py-2 text-sm focus:border-brand-700 focus:outline-none"
+                    className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm"
                   />
                 </div>
+                <input
+                  type="text"
+                  value={newsDocUrl}
+                  onChange={(e) => setNewsDocUrl(e.target.value)}
+                  placeholder="Ruta del PDF subido (/docs/...) o enlace externo opcional"
+                  className="w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-xs text-stone-600"
+                />
               </div>
 
-              <div className="flex flex-wrap gap-3">
+              <div className="flex gap-3">
                 <button
                   type="submit"
                   className="rounded-full bg-brand-700 px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-800"
@@ -638,7 +906,7 @@ export function AdminDashboard() {
                 <button
                   type="button"
                   onClick={() => setShowNewsForm(false)}
-                  className="rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-700 hover:bg-slate-50"
+                  className="rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-700"
                 >
                   Cancelar
                 </button>
@@ -658,35 +926,33 @@ export function AdminDashboard() {
                       {item.category}
                     </span>
                     <span className="text-stone-500">{item.publishedAt}</span>
-                    {item.externalDocumentUrl && (
-                      <span className="rounded bg-surface-100 px-2 py-0.5 font-semibold text-stone-700">
-                        Incluye PDF
-                      </span>
-                    )}
                   </div>
-                  <h3 className="mt-1.5 font-display text-base font-bold text-stone-950">
+                  <h3 className="mt-1 font-display text-base font-bold text-stone-950">
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-xs text-stone-600 line-clamp-2">
+                  <p className="mt-0.5 text-xs text-stone-600 line-clamp-2">
                     {item.summary}
                   </p>
                 </div>
-
-                <div className="flex shrink-0 items-center gap-2">
+                <div className="flex shrink-0 gap-2">
                   <button
                     type="button"
                     onClick={() => openEditNewsForm(item)}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-stone-800 hover:bg-slate-50"
+                    className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-stone-800 hover:bg-slate-50"
                   >
-                    <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                    <Pencil className="h-3.5 w-3.5" />
                     <span>Editar</span>
                   </button>
                   <button
                     type="button"
-                    onClick={() => deleteNewsItem(item)}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-800 hover:bg-red-100"
+                    onClick={() => {
+                      if (!window.confirm(`¿Eliminar "${item.title}"?`)) return;
+                      setNews((prev) => prev.filter((n) => n.id !== item.id));
+                      setHasUnsavedChanges(true);
+                    }}
+                    className="inline-flex items-center gap-1 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-800 hover:bg-red-100"
                   >
-                    <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <Trash2 className="h-3.5 w-3.5" />
                     <span>Eliminar</span>
                   </button>
                 </div>
@@ -696,7 +962,7 @@ export function AdminDashboard() {
         </div>
       )}
 
-      {/* TAB 2: CALENDARIO ESCOLAR */}
+      {/* TAB 2: CALENDARIO */}
       {activeTab === "calendar" && (
         <div className="space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -706,9 +972,9 @@ export function AdminDashboard() {
             <button
               type="button"
               onClick={openNewCalForm}
-              className="inline-flex items-center gap-2 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-800 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-800"
             >
-              <Plus className="h-4 w-4" aria-hidden="true" />
+              <Plus className="h-4 w-4" />
               <span>Nueva Fecha</span>
             </button>
           </div>
@@ -718,25 +984,19 @@ export function AdminDashboard() {
               onSubmit={submitCalForm}
               className="rounded-md border-2 border-brand-700/30 bg-white p-6 shadow-sm space-y-4"
             >
-              <h3 className="font-display text-lg font-bold text-stone-950">
-                {editingCalId ? "Editar Fecha Clave" : "Agregar Fecha al Calendario"}
-              </h3>
-
               <div className="grid gap-4 sm:grid-cols-3">
                 <div>
                   <label className="block text-xs font-bold text-stone-700">
-                    Fecha corta (se ve en el recuadro) *
+                    Fecha corta (ej. 15 Mar) *
                   </label>
                   <input
                     type="text"
                     required
                     value={calDayLabel}
                     onChange={(e) => setCalDayLabel(e.target.value)}
-                    placeholder="Ej. 15 Mar o 14–18 Sep"
-                    className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3.5 py-2.5 text-sm focus:border-brand-700 focus:bg-white focus:outline-none"
+                    className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3 py-2 text-sm"
                   />
                 </div>
-
                 <div>
                   <label className="block text-xs font-bold text-stone-700">
                     Mes *
@@ -744,7 +1004,7 @@ export function AdminDashboard() {
                   <select
                     value={calMonth}
                     onChange={(e) => setCalMonth(e.target.value)}
-                    className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3.5 py-2.5 text-sm focus:border-brand-700 focus:bg-white focus:outline-none"
+                    className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3 py-2 text-sm"
                   >
                     {MONTHS.map((m) => (
                       <option key={m} value={m}>
@@ -753,7 +1013,6 @@ export function AdminDashboard() {
                     ))}
                   </select>
                 </div>
-
                 <div>
                   <label className="block text-xs font-bold text-stone-700">
                     Categoría *
@@ -763,31 +1022,28 @@ export function AdminDashboard() {
                     onChange={(e) =>
                       setCalCategory(e.target.value as CalendarCategory)
                     }
-                    className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3.5 py-2.5 text-sm focus:border-brand-700 focus:bg-white focus:outline-none"
+                    className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3 py-2 text-sm"
                   >
-                    {CALENDAR_CATEGORIES.map((cat) => (
-                      <option key={cat} value={cat}>
-                        {cat}
+                    {CALENDAR_CATEGORIES.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
                       </option>
                     ))}
                   </select>
                 </div>
               </div>
-
               <div>
                 <label className="block text-xs font-bold text-stone-700">
-                  Título de la actividad *
+                  Título *
                 </label>
                 <input
                   type="text"
                   required
                   value={calTitle}
                   onChange={(e) => setCalTitle(e.target.value)}
-                  placeholder="Ej. Primera Reunión de Apoderados"
-                  className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3.5 py-2.5 text-sm focus:border-brand-700 focus:bg-white focus:outline-none"
+                  className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3 py-2 text-sm"
                 />
               </div>
-
               <div>
                 <label className="block text-xs font-bold text-stone-700">
                   Descripción breve *
@@ -797,12 +1053,10 @@ export function AdminDashboard() {
                   required
                   value={calDesc}
                   onChange={(e) => setCalDesc(e.target.value)}
-                  placeholder="Ej. Convocatoria para Enseñanza Básica y Media a las 18:30 hrs."
-                  className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3.5 py-2.5 text-sm focus:border-brand-700 focus:bg-white focus:outline-none"
+                  className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3 py-2 text-sm"
                 />
               </div>
-
-              <div className="flex flex-wrap gap-3">
+              <div className="flex gap-3">
                 <button
                   type="submit"
                   className="rounded-full bg-brand-700 px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-800"
@@ -812,7 +1066,7 @@ export function AdminDashboard() {
                 <button
                   type="button"
                   onClick={() => setShowCalForm(false)}
-                  className="rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-700 hover:bg-slate-50"
+                  className="rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-700"
                 >
                   Cancelar
                 </button>
@@ -826,7 +1080,7 @@ export function AdminDashboard() {
                 key={ev.id}
                 className="flex items-start justify-between gap-4 rounded-md border border-slate-200 bg-white p-5 shadow-sm"
               >
-                <div className="flex gap-3.5">
+                <div className="flex gap-3">
                   <div className="flex h-12 w-16 shrink-0 items-center justify-center rounded-md bg-brand-950 px-2 text-center text-xs font-bold text-white">
                     {ev.dayLabel}
                   </div>
@@ -842,23 +1096,570 @@ export function AdminDashboard() {
                     </p>
                   </div>
                 </div>
-
                 <div className="flex shrink-0 flex-col gap-1.5">
                   <button
                     type="button"
                     onClick={() => openEditCalForm(ev)}
-                    className="inline-flex items-center justify-center gap-1 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-800 hover:bg-slate-50"
+                    className="inline-flex items-center justify-center gap-1 rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-stone-800"
                   >
-                    <Pencil className="h-3 w-3" aria-hidden="true" />
+                    <Pencil className="h-3 w-3" />
                     <span>Editar</span>
                   </button>
                   <button
                     type="button"
-                    onClick={() => deleteCalEvent(ev)}
-                    className="inline-flex items-center justify-center gap-1 rounded-md border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-red-800 hover:bg-red-100"
+                    onClick={() => {
+                      if (!window.confirm(`¿Eliminar "${ev.title}"?`)) return;
+                      setCalendarEvents((prev) =>
+                        prev.filter((i) => i.id !== ev.id)
+                      );
+                      setHasUnsavedChanges(true);
+                    }}
+                    className="inline-flex items-center justify-center gap-1 rounded-md border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-red-800"
                   >
-                    <Trash2 className="h-3 w-3" aria-hidden="true" />
+                    <Trash2 className="h-3 w-3" />
                     <span>Borrar</span>
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 3: REGLAMENTOS Y PROTOCOLOS */}
+      {activeTab === "documents" && (
+        <div className="space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-display text-xl font-bold text-stone-950">
+              Reglamentos, Protocolos, Planes y PEI
+            </h2>
+            <button
+              type="button"
+              onClick={openNewDocForm}
+              className="inline-flex items-center gap-2 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-800"
+            >
+              <Plus className="h-4 w-4" />
+              <span>Nuevo Reglamento / Protocolo</span>
+            </button>
+          </div>
+
+          {showDocForm && (
+            <form
+              onSubmit={submitDocForm}
+              className="rounded-md border-2 border-brand-700/30 bg-white p-6 shadow-sm space-y-4"
+            >
+              <h3 className="font-display text-lg font-bold text-stone-950">
+                {editingDocId
+                  ? "Editar Reglamento / Protocolo"
+                  : "Agregar Reglamento o Protocolo"}
+              </h3>
+              <div className="grid gap-4 sm:grid-cols-3">
+                <div>
+                  <label className="block text-xs font-bold text-stone-700">
+                    Código (ej. Anexo XIX, RICE) *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={docCode}
+                    onChange={(e) => setDocCode(e.target.value)}
+                    className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-stone-700">
+                    Categoría *
+                  </label>
+                  <select
+                    value={docCategory}
+                    onChange={(e) =>
+                      setDocCategory(e.target.value as DocumentCategory)
+                    }
+                    className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3 py-2 text-sm"
+                  >
+                    {DOCUMENT_CATEGORIES.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-stone-700">
+                    Año vigente *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={docYear}
+                    onChange={(e) => setDocYear(e.target.value)}
+                    className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3 py-2 text-sm"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-stone-700">
+                  Nombre del documento *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={docTitle}
+                  onChange={(e) => setDocTitle(e.target.value)}
+                  placeholder="Ej. Protocolo de Convivencia Digital"
+                  className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3 py-2 text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-stone-700">
+                  Descripción breve *
+                </label>
+                <textarea
+                  rows={2}
+                  required
+                  value={docDesc}
+                  onChange={(e) => setDocDesc(e.target.value)}
+                  className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3 py-2 text-sm"
+                />
+              </div>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div className="space-y-2">
+                  <label className="block text-xs font-bold text-stone-700">
+                    Archivo PDF del reglamento *
+                  </label>
+                  <label className="flex cursor-pointer items-center justify-center gap-2 rounded-md border-2 border-dashed border-slate-300 bg-surface-50 px-4 py-2.5 text-xs font-semibold text-stone-700 hover:border-brand-700 hover:bg-white">
+                    <Upload className="h-4 w-4 text-brand-700" />
+                    <span>
+                      {uploadingPdf
+                        ? "Subiendo PDF..."
+                        : "Subir PDF desde mi PC (máx. 10 MB)"}
+                    </span>
+                    <input
+                      type="file"
+                      accept="application/pdf,.pdf"
+                      disabled={uploadingPdf}
+                      onChange={(e) =>
+                        handlePdfUpload(e, (url) => setDocUrl(url))
+                      }
+                      className="sr-only"
+                    />
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={docUrl}
+                    onChange={(e) => setDocUrl(e.target.value)}
+                    placeholder="/docs/archivo.pdf o https://..."
+                    className="w-full rounded-md border border-slate-300 bg-surface-50 px-3 py-2 text-xs"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-stone-700">
+                    Palabras clave para el buscador (separadas por coma)
+                  </label>
+                  <input
+                    type="text"
+                    value={docTags}
+                    onChange={(e) => setDocTags(e.target.value)}
+                    placeholder="convivencia, celular, seguridad"
+                    className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3 py-2 text-sm"
+                  />
+                </div>
+              </div>
+
+              <div className="flex gap-3">
+                <button
+                  type="submit"
+                  className="rounded-full bg-brand-700 px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-800"
+                >
+                  {editingDocId ? "Aplicar cambios" : "Agregar documento"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowDocForm(false)}
+                  className="rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-700"
+                >
+                  Cancelar
+                </button>
+              </div>
+            </form>
+          )}
+
+          <div className="space-y-3">
+            {documents.map((doc) => (
+              <div
+                key={doc.id}
+                className="flex flex-col justify-between gap-4 rounded-md border border-slate-200 bg-white p-5 shadow-sm sm:flex-row sm:items-center"
+              >
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-center gap-2 text-xs">
+                    <span className="rounded bg-brand-50 px-2 py-0.5 font-bold text-brand-800">
+                      {doc.code}
+                    </span>
+                    <span className="text-stone-500">
+                      {doc.category} · {doc.updatedYear}
+                    </span>
+                  </div>
+                  <h3 className="mt-1 font-display text-sm font-bold text-stone-950">
+                    {doc.title}
+                  </h3>
+                  <p className="mt-0.5 text-xs text-stone-500 truncate">
+                    {doc.url}
+                  </p>
+                </div>
+                <div className="flex shrink-0 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => openEditDocForm(doc)}
+                    className="inline-flex items-center gap-1 rounded-md border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-stone-800"
+                  >
+                    <Pencil className="h-3.5 w-3.5" />
+                    <span>Editar</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!window.confirm(`¿Eliminar "${doc.title}"?`)) return;
+                      setDocuments((prev) =>
+                        prev.filter((d) => d.id !== doc.id)
+                      );
+                      setHasUnsavedChanges(true);
+                    }}
+                    className="inline-flex items-center gap-1 rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs font-semibold text-red-800"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                    <span>Eliminar</span>
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 4: LISTAS DE ÚTILES */}
+      {activeTab === "supplies" && (
+        <div className="space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-display text-xl font-bold text-stone-950">
+              Listas de Útiles y Plan Lector por Curso
+            </h2>
+            <button
+              type="button"
+              onClick={openNewSupForm}
+              className="inline-flex items-center gap-2 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-800"
+            >
+              <Plus className="h-4 w-4" />
+              <span>Agregar Curso / Lista</span>
+            </button>
+          </div>
+
+          {showSupForm && (
+            <form
+              onSubmit={submitSupForm}
+              className="rounded-md border-2 border-brand-700/30 bg-white p-6 shadow-sm space-y-4"
+            >
+              <h3 className="font-display text-lg font-bold text-stone-950">
+                {editingSupId
+                  ? `Actualizar Lista — ${supGrade}`
+                  : "Agregar Lista de Útiles"}
+              </h3>
+              <div className="grid gap-4 sm:grid-cols-3">
+                <div>
+                  <label className="block text-xs font-bold text-stone-700">
+                    Curso (ej. 1° Básico, Kínder) *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={supGrade}
+                    onChange={(e) => setSupGrade(e.target.value)}
+                    className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3 py-2 text-sm"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-stone-700">
+                    Nivel *
+                  </label>
+                  <select
+                    value={supLevel}
+                    onChange={(e) => setSupLevel(e.target.value as SchoolLevel)}
+                    className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3 py-2 text-sm"
+                  >
+                    {SCHOOL_LEVELS.map((l) => (
+                      <option key={l} value={l}>
+                        {l}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-stone-700">
+                    Año *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={supYear}
+                    onChange={(e) => setSupYear(e.target.value)}
+                    className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3 py-2 text-sm"
+                  />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label className="block text-xs font-bold text-stone-700">
+                  Archivo PDF de la lista de útiles *
+                </label>
+                <label className="flex cursor-pointer items-center justify-center gap-2 rounded-md border-2 border-dashed border-slate-300 bg-surface-50 px-4 py-3 text-xs font-semibold text-stone-700 hover:border-brand-700 hover:bg-white">
+                  <Upload className="h-4 w-4 text-brand-700" />
+                  <span>
+                    {uploadingPdf
+                      ? "Subiendo PDF..."
+                      : "Subir PDF de la lista desde mi PC (máx. 10 MB)"}
+                  </span>
+                  <input
+                    type="file"
+                    accept="application/pdf,.pdf"
+                    disabled={uploadingPdf}
+                    onChange={(e) =>
+                      handlePdfUpload(e, (url) => setSupUrl(url))
+                    }
+                    className="sr-only"
+                  />
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={supUrl}
+                  onChange={(e) => setSupUrl(e.target.value)}
+                  placeholder="/docs/lista-utiles.pdf o https://..."
+                  className="w-full rounded-md border border-slate-300 bg-surface-50 px-3 py-2 text-xs"
+                />
+              </div>
+
+              <label className="inline-flex items-center gap-2 text-sm font-medium text-stone-700">
+                <input
+                  type="checkbox"
+                  checked={supReading}
+                  onChange={(e) => setSupReading(e.target.checked)}
+                  className="h-4 w-4 rounded border-slate-300 text-brand-700"
+                />
+                <span>Incluye Plan Lector</span>
+              </label>
+
+              <div className="flex gap-3">
+                <button
+                  type="submit"
+                  className="rounded-full bg-brand-700 px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-800"
+                >
+                  {editingSupId ? "Actualizar lista" : "Agregar lista"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowSupForm(false)}
+                  className="rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-700"
+                >
+                  Cancelar
+                </button>
+              </div>
+            </form>
+          )}
+
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {supplyLists.map((item) => (
+              <div
+                key={item.id}
+                className="flex flex-col justify-between rounded-md border border-slate-200 bg-white p-4 shadow-sm"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="font-display text-base font-bold text-stone-950">
+                      {item.grade}
+                    </h3>
+                    <span className="rounded bg-surface-100 px-2 py-0.5 text-xs font-semibold text-stone-600">
+                      {item.year}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 text-xs font-medium text-brand-700">
+                    {item.level}
+                  </p>
+                  <p className="mt-1 text-xs text-stone-500 truncate">
+                    {item.url}
+                  </p>
+                </div>
+
+                <div className="mt-4 flex gap-2 border-t border-slate-100 pt-3">
+                  <button
+                    type="button"
+                    onClick={() => openEditSupForm(item)}
+                    className="flex-1 inline-flex items-center justify-center gap-1 rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-stone-800"
+                  >
+                    <Pencil className="h-3 w-3" />
+                    <span>Actualizar PDF</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!window.confirm(`¿Eliminar lista de ${item.grade}?`))
+                        return;
+                      setSupplyLists((prev) =>
+                        prev.filter((s) => s.id !== item.id)
+                      );
+                      setHasUnsavedChanges(true);
+                    }}
+                    className="inline-flex items-center justify-center rounded-md border border-red-200 bg-red-50 px-2.5 py-1.5 text-xs font-semibold text-red-800"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* TAB 5: GALERÍA DE FOTOS */}
+      {activeTab === "gallery" && (
+        <div className="space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="font-display text-xl font-bold text-stone-950">
+              Galería Monteverde Anexo
+            </h2>
+            <button
+              type="button"
+              onClick={() => {
+                setPhotoTitle("");
+                setPhotoSrc("");
+                setShowPhotoForm(true);
+              }}
+              className="inline-flex items-center gap-2 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-800"
+            >
+              <Plus className="h-4 w-4" />
+              <span>Agregar Fotografía</span>
+            </button>
+          </div>
+
+          {showPhotoForm && (
+            <form
+              onSubmit={submitPhotoForm}
+              className="rounded-md border-2 border-brand-700/30 bg-white p-6 shadow-sm space-y-4"
+            >
+              <h3 className="font-display text-lg font-bold text-stone-950">
+                Subir nueva fotografía a la galería
+              </h3>
+
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="block text-xs font-bold text-stone-700">
+                    Opción 1: Subir desde tu computador (JPG, PNG o WEBP, máx. 4 MB)
+                  </label>
+                  <label className="mt-1.5 flex cursor-pointer items-center justify-center gap-2 rounded-md border-2 border-dashed border-slate-300 bg-surface-50 px-4 py-4 text-xs font-semibold text-stone-700 hover:border-brand-700 hover:bg-white">
+                    <Upload className="h-4 w-4 text-brand-700" />
+                    <span>
+                      {uploadingPhoto
+                        ? "Subiendo fotografía..."
+                        : "Elegir imagen desde mi PC"}
+                    </span>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      onChange={handleFileUpload}
+                      disabled={uploadingPhoto}
+                      className="sr-only"
+                    />
+                  </label>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold text-stone-700">
+                    Opción 2: Ruta o enlace directo de imagen
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={photoSrc}
+                    onChange={(e) => setPhotoSrc(e.target.value)}
+                    placeholder="/images/mi-foto.jpg o https://..."
+                    className="mt-1.5 w-full rounded-md border border-slate-300 bg-surface-50 px-3 py-2.5 text-sm"
+                  />
+                  <label className="mt-3 block text-xs font-bold text-stone-700">
+                    Título de la foto (se ve al ampliarla) *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={photoTitle}
+                    onChange={(e) => setPhotoTitle(e.target.value)}
+                    placeholder="Ej. Acto de Fiestas Patrias"
+                    className="mt-1 w-full rounded-md border border-slate-300 bg-surface-50 px-3 py-2 text-sm"
+                  />
+                </div>
+              </div>
+
+              {photoSrc && (
+                <div className="max-w-xs overflow-hidden rounded-md border border-slate-200 bg-slate-100">
+                  <img
+                    src={photoSrc}
+                    alt={photoTitle || "Vista previa"}
+                    className="aspect-[4/3] w-full object-cover"
+                  />
+                </div>
+              )}
+
+              <div className="flex gap-3">
+                <button
+                  type="submit"
+                  disabled={!photoSrc.trim() || uploadingPhoto}
+                  className="rounded-full bg-brand-700 px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-800 disabled:opacity-50"
+                >
+                  Agregar a la galería
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowPhotoForm(false)}
+                  className="rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-700"
+                >
+                  Cancelar
+                </button>
+              </div>
+            </form>
+          )}
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {galleryPhotos.map((photo) => (
+              <div
+                key={photo.id}
+                className="overflow-hidden rounded-md border border-slate-200 bg-white shadow-sm"
+              >
+                <div className="aspect-[4/3] bg-slate-100">
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="flex items-center justify-between gap-2 p-3.5">
+                  <p className="truncate text-xs font-bold text-stone-900">
+                    {photo.title}
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!window.confirm(`¿Quitar "${photo.title}" de la galería?`))
+                        return;
+                      setGalleryPhotos((prev) =>
+                        prev.filter((p) => p.id !== photo.id)
+                      );
+                      setHasUnsavedChanges(true);
+                    }}
+                    className="inline-flex items-center gap-1 rounded-md border border-red-200 bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-800 hover:bg-red-100"
+                  >
+                    <Trash2 className="h-3 w-3" />
+                    <span>Quitar</span>
                   </button>
                 </div>
               </div>

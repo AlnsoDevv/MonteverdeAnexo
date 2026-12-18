@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { BookOpen, FileDown } from "lucide-react";
+import { toPdfDownloadUrl } from "@/lib/content/repository";
 import type { SchoolLevel, SupplyListItem } from "@/lib/content/types";
 
 interface SupplyListsSectionProps {
@@ -83,13 +84,18 @@ export function SupplyListsSection({ items }: SupplyListsSectionProps) {
             </div>
 
             <a
-              href={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={toPdfDownloadUrl(item.url)}
+              target={item.url.startsWith("/docs/") ? undefined : "_blank"}
+              rel={
+                item.url.startsWith("/docs/")
+                  ? undefined
+                  : "noopener noreferrer"
+              }
+              download={item.url.startsWith("/docs/") ? true : undefined}
               className="mt-4 inline-flex items-center justify-center gap-1.5 rounded-full bg-brand-700 px-4 py-2 text-xs font-semibold text-white hover:bg-brand-800 transition-colors"
             >
               <FileDown className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Ver lista</span>
+              <span>Descargar PDF</span>
             </a>
           </div>
         ))}

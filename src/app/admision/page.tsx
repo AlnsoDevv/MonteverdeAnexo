@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CheckCircle2, FileDown, HelpCircle, Mail } from "lucide-react";
 import { FaqAccordion } from "@/components/FaqAccordion";
-import { contentRepository } from "@/lib/content/repository";
+import { contentRepository, toPdfDownloadUrl } from "@/lib/content/repository";
 
 export const metadata: Metadata = {
   title: "Admisión y Matrículas 2027",
@@ -39,13 +39,26 @@ export default function AdmisionPage() {
           {matriculasCircular?.externalDocumentUrl && (
             <div className="mt-6 flex flex-wrap gap-3">
               <a
-                href={matriculasCircular.externalDocumentUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={toPdfDownloadUrl(matriculasCircular.externalDocumentUrl)}
+                target={
+                  matriculasCircular.externalDocumentUrl.startsWith("/docs/")
+                    ? undefined
+                    : "_blank"
+                }
+                rel={
+                  matriculasCircular.externalDocumentUrl.startsWith("/docs/")
+                    ? undefined
+                    : "noopener noreferrer"
+                }
+                download={
+                  matriculasCircular.externalDocumentUrl.startsWith("/docs/")
+                    ? true
+                    : undefined
+                }
                 className="inline-flex items-center gap-2 rounded-full bg-brand-600 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-500 transition-colors"
               >
                 <FileDown className="h-4 w-4" aria-hidden="true" />
-                <span>Descargar Circular Matrículas 2027</span>
+                <span>Descargar Circular Matrículas 2027 (PDF)</span>
               </a>
               <Link
                 href="/contacto"

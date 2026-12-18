@@ -52,32 +52,32 @@ const NAV_LINKS: NavItem[] = [
     label: "Comunidad",
     children: [
       {
-        href: "/comunidad#profesores",
+        href: "/comunidad?seccion=profesores",
         label: "Profesores",
         description: "Profesores jefes y de asignatura",
       },
       {
-        href: "/comunidad#psicosocial",
+        href: "/comunidad?seccion=psicosocial",
         label: "Equipo Psicosocial",
         description: "Apoyo psicosocial y Convivencia Escolar",
       },
       {
-        href: "/comunidad#asistentes",
+        href: "/comunidad?seccion=asistentes",
         label: "Asistentes de la Educación",
         description: "Administrativos, Párvulos, Inspectores y Auxiliares",
       },
       {
-        href: "/comunidad#coordinacion",
+        href: "/comunidad?seccion=coordinacion",
         label: "Coordinación",
         description: "Coordinación de ciclos académicos",
       },
       {
-        href: "/comunidad#centro-padres",
+        href: "/comunidad?seccion=centro-padres",
         label: "Centro de Padres",
         description: "CPA Monteverde",
       },
       {
-        href: "/comunidad#centro-alumnos",
+        href: "/comunidad?seccion=centro-alumnos",
         label: "Centro de Alumnos",
         description: "Representantes estudiantiles",
       },
@@ -187,6 +187,7 @@ const NAV_LINKS: NavItem[] = [
 export function Header() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<string | null>(null);
 
   const isActive = (href: string) => {
     if (href === "/") return pathname === "/";
@@ -224,12 +225,21 @@ export function Header() {
             const active = isActive(link.href);
             const hasChildren = Boolean(link.children && link.children.length > 0);
             const isWide = Boolean(link.children && link.children.length >= 6);
+            const isOpen = openMenu === link.href;
 
             return (
-              <div key={link.href} className="group relative flex justify-center">
+              <div
+                key={link.href}
+                className="relative flex justify-center"
+                onMouseEnter={() => hasChildren && setOpenMenu(link.href)}
+                onMouseLeave={() =>
+                  setOpenMenu((prev) => (prev === link.href ? null : prev))
+                }
+              >
                 <Link
                   href={link.href}
                   prefetch={true}
+                  onClick={() => setOpenMenu(null)}
                   className={`inline-flex items-center rounded-md px-3 py-2 text-sm font-semibold transition-colors duration-150 ${
                     active
                       ? "bg-brand-50 text-brand-800"
@@ -241,9 +251,11 @@ export function Header() {
 
                 {hasChildren && link.children && (
                   <div
-                    className={`pointer-events-none invisible absolute left-1/2 top-full z-50 -translate-x-1/2 origin-top pt-2.5 opacity-0 translate-y-2 scale-[0.98] transition-all duration-200 ease-out group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:scale-100 ${
-                      isWide ? "w-[440px]" : "w-64"
-                    }`}
+                    className={`absolute left-1/2 top-full z-50 -translate-x-1/2 origin-top pt-2.5 transition-all duration-200 ease-out ${
+                      isOpen
+                        ? "pointer-events-auto visible opacity-100 translate-y-0 scale-100"
+                        : "pointer-events-none invisible opacity-0 translate-y-2 scale-[0.98]"
+                    } ${isWide ? "w-[440px]" : "w-64"}`}
                   >
                     <div
                       className={`rounded-md border border-slate-200 border-t-2 border-t-brand-700 bg-white p-2 shadow-xl ${
@@ -255,6 +267,10 @@ export function Header() {
                           key={sub.href}
                           href={sub.href}
                           prefetch={true}
+                          onClick={(e) => {
+                            setOpenMenu(null);
+                            e.currentTarget.blur();
+                          }}
                           className="block rounded-md px-3 py-2.5 transition-colors duration-150 hover:bg-brand-50/80"
                         >
                           <span className="block text-sm font-semibold text-stone-900">
