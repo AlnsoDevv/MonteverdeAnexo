@@ -15,10 +15,49 @@ const poppins = Poppins({
 
 const site = contentRepository.getSiteInfo();
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://web.colegiomonteverde.cl";
+
+const schoolJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "School",
+  name: site.name,
+  alternateName: site.foundation,
+  url: siteUrl,
+  logo: `${siteUrl}/images/escudo-monteverde.jpg`,
+  image: `${siteUrl}/images/Entrada.jpeg`,
+  description: site.description,
+  email: site.generalEmail,
+  telephone: "+56 2 2278 0758",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Tagua Tagua 7575",
+    addressLocality: "Peñalolén",
+    addressRegion: "Región Metropolitana",
+    addressCountry: "CL",
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "08:00",
+      closes: "12:30",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "14:00",
+      closes: "17:30",
+    },
+  ],
+  sameAs: [site.instagramUrl],
+};
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://web.colegiomonteverde.cl"
-  ),
+  metadataBase: new URL(siteUrl),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: `${site.name} | Peñalolén, Santiago`,
     template: `%s | ${site.name}`,
@@ -62,6 +101,10 @@ export default function RootLayout({
   return (
     <html lang="es" className={poppins.variable}>
       <body className="flex min-h-screen flex-col font-sans font-medium">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schoolJsonLd) }}
+        />
         <a
           href="#contenido-principal"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand-700 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
