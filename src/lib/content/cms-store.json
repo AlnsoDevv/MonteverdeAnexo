@@ -28,7 +28,6 @@
       "title": "Circular Informativa — Acta de Resolución Petitorio Estudiantil 2026",
       "category": "Circular",
       "publishedAt": "2026-05-19",
-      "featured": true,
       "summary": "Acuerdos entre Dirección, Convivencia Escolar y representantes estudiantiles con implementación fijada para julio de 2026.",
       "content": [
         "En Santiago, a 19 de mayo de 2026, siendo las 8:45 horas, se reunieron Dirección y el Equipo de Convivencia Escolar con la finalidad de dar respuesta al petitorio presentado por los estudiantes del establecimiento.",
@@ -36,11 +35,8 @@
         "Los acuerdos establecidos serán comunicados oportunamente a los cursos y estamentos involucrados, con el propósito de asegurar su correcta implementación y seguimiento.",
         "Se dejó constancia de que el diálogo se desarrolló en un ambiente de respeto y colaboración, privilegiando la participación estudiantil y la sana convivencia escolar. El acta fue suscrita por Dirección, Inspectoría General, Convivencia Escolar y representantes estudiantiles de 7° Básico a IV° Medio."
       ],
-      "highlights": [
-        "Reunión oficial realizada el 19 de mayo de 2026 junto a representantes estudiantiles",
-        "Acuerdos acogidos con implementación programada para julio de 2026",
-        "Seguimiento conjunto entre Dirección, Convivencia Escolar y cursos involucrados"
-      ]
+      "externalDocumentUrl": "/docs/doc-1797567697629-acta-de-resolucion-al-petitorio-de-estudiante.pdf",
+      "externalDocumentLabel": "Descargar Circular PDF"
     },
     {
       "id": "news-gratuidad-2026",
@@ -157,6 +153,472 @@
       "title": "Cierre de Año Escolar y Matrículas 2027",
       "description": "Proceso presencial de matrículas para estudiantes nuevos (SAE) y antiguos.",
       "category": "Admisión"
+    }
+  ],
+  "documents": [
+    {
+      "id": "doc-anexo-01",
+      "code": "Anexo I",
+      "title": "Protocolo de actuación frente a situaciones de maltrato, acoso escolar o violencia física o psicológica",
+      "category": "Protocolos",
+      "description": "Procedimientos de detección, contención, investigación y medidas formativas ante conflictos de violencia entre miembros de la comunidad.",
+      "url": "https://drive.google.com/file/d/1ol7UvnBwEe_1DEFpR9AL9oGjw-rNVKJV/view?usp=sharing",
+      "updatedYear": "2026",
+      "tags": [
+        "convivencia",
+        "bullying",
+        "acoso",
+        "maltrato",
+        "violencia"
+      ]
+    },
+    {
+      "id": "doc-anexo-02",
+      "code": "Anexo II",
+      "title": "Protocolo de prevención y actuación frente a la detección de vulneración de derechos de los estudiantes",
+      "category": "Protocolos",
+      "description": "Resguardo de derechos de niños, niñas y adolescentes, derivación oportuna y coordinación con redes de protección.",
+      "url": "https://drive.google.com/file/d/1dMq8nyjeub8YNBS4gClFwOYSiwg7VjdG/view?usp=sharing",
+      "updatedYear": "2026",
+      "tags": [
+        "derechos",
+        "vulneración",
+        "protección",
+        "menores"
+      ]
+    },
+    {
+      "id": "doc-anexo-03",
+      "code": "Anexo III",
+      "title": "Protocolo frente a agresiones sexuales y hechos de connotación sexual que atenten contra la integridad",
+      "category": "Protocolos",
+      "description": "Acciones inmediatas de protección, deber de denuncia y acompañamiento psicosocial ante hechos de connotación sexual.",
+      "url": "https://drive.google.com/file/d/15DUZrw0hxAmodqSebzttIxJIy7CTsWYQ/view?usp=sharing",
+      "updatedYear": "2026",
+      "tags": [
+        "integridad",
+        "protección",
+        "denuncia",
+        "sexual"
+      ]
+    },
+    {
+      "id": "doc-anexo-04",
+      "code": "Anexo IV",
+      "title": "Protocolo de prevención y actuación para abordar situaciones relacionadas con drogas y alcohol",
+      "category": "Protocolos",
+      "description": "Prevención formativa, abordaje frente a porte o consumo y articulación con las familias y redes de apoyo.",
+      "url": "https://drive.google.com/file/d/1q17J7IOd_fu4LsYap9Va_RZsBmzChfYs/view?usp=sharing",
+      "updatedYear": "2026",
+      "tags": [
+        "drogas",
+        "alcohol",
+        "prevención",
+        "salud"
+      ]
+    },
+    {
+      "id": "doc-anexo-05",
+      "code": "Anexo V",
+      "title": "Protocolo de retención y apoyo a estudiantes padres, madres y embarazadas",
+      "category": "Protocolos",
+      "description": "Flexibilidad académica, resguardo de asistencia y acompañamiento para asegurar la continuidad escolar.",
+      "url": "https://drive.google.com/file/d/178Pvzh2ggbHoDwy-098HUzG-i1f3yVm_/view?usp=sharing",
+      "updatedYear": "2026",
+      "tags": [
+        "embarazo",
+        "maternidad",
+        "paternidad",
+        "retención",
+        "apoyo"
+      ]
+    },
+    {
+      "id": "doc-anexo-06",
+      "code": "Anexo VI",
+      "title": "Protocolo de actuación frente a accidentes escolares de Enseñanza Básica y Media",
+      "category": "Protocolos",
+      "description": "Atención de primeros auxilios, aviso inmediato a apoderados y activación del Seguro Escolar estatal.",
+      "url": "https://drive.google.com/file/d/11BBpdicet-ZwmZHL7_TyagEWl4tyBhin/view?usp=sharing",
+      "updatedYear": "2026",
+      "tags": [
+        "accidente",
+        "seguro escolar",
+        "primeros auxilios",
+        "salud"
+      ]
+    },
+    {
+      "id": "doc-anexo-07",
+      "code": "Anexo VII",
+      "title": "Protocolo de salidas pedagógicas",
+      "category": "Protocolos",
+      "description": "Autorizaciones, requisitos de seguridad, supervisión docente y planificación de actividades fuera del establecimiento.",
+      "url": "https://drive.google.com/file/d/1RKMaN845qNR1BwrzkMpqJ05_3WyBvRIK/view?usp=sharing",
+      "updatedYear": "2026",
+      "tags": [
+        "salidas",
+        "pedagógicas",
+        "excursiones",
+        "autorización"
+      ]
+    },
+    {
+      "id": "doc-anexo-08",
+      "code": "Anexo VIII",
+      "title": "Protocolo para el reconocimiento de la identidad de género de niños, niñas y adolescentes trans",
+      "category": "Protocolos",
+      "description": "Lineamientos de respeto, acompañamiento y resguardo de la identidad de género en la comunidad educativa.",
+      "url": "https://drive.google.com/file/d/14XEtYoqLYzVh3Y_8TzSl_D2MVUh033Zd/view?usp=sharing",
+      "updatedYear": "2026",
+      "tags": [
+        "identidad de género",
+        "inclusión",
+        "derechos",
+        "circular 812"
+      ]
+    },
+    {
+      "id": "doc-anexo-09",
+      "code": "Anexo IX",
+      "title": "Protocolo de acción ante situaciones de desregulación emocional y conductual (DEC)",
+      "category": "Protocolos",
+      "description": "Estrategias de contención respetuosa, acompañamiento y comunicación con las familias ante episodios de desregulación.",
+      "url": "https://drive.google.com/file/d/1Gm_JwrHKZId5ac8Bm2Jh0CBaN8x86lOi/view?usp=sharing",
+      "updatedYear": "2026",
+      "tags": [
+        "desregulación",
+        "emocional",
+        "conductual",
+        "DEC",
+        "párvulos"
+      ]
+    },
+    {
+      "id": "doc-anexo-10",
+      "code": "Anexo X",
+      "title": "Protocolo para situaciones de riesgo e intento suicida al interior del establecimiento",
+      "category": "Protocolos",
+      "description": "Detección de señales de alerta, primera respuesta y derivación urgente a red de salud mental.",
+      "url": "https://drive.google.com/file/d/1mXQ9PuQwRteT26xxtHg49_7uJojfupfK/view?usp=sharing",
+      "updatedYear": "2026",
+      "tags": [
+        "salud mental",
+        "prevención",
+        "riesgo",
+        "contención"
+      ]
+    },
+    {
+      "id": "doc-anexo-11",
+      "code": "Anexo XI",
+      "title": "Protocolo de actuación tras un intento suicida o situación de suicidio en la comunidad",
+      "category": "Protocolos",
+      "description": "Acciones de postvención, cuidado comunitario y apoyo psicosocial coordinado para estudiantes y familias.",
+      "url": "https://drive.google.com/file/d/18SUHiTQjGFb4Oz9TYAODmlAg8Dk-Yrr7/view?usp=sharing",
+      "updatedYear": "2026",
+      "tags": [
+        "salud mental",
+        "postvención",
+        "apoyo psicosocial"
+      ]
+    },
+    {
+      "id": "doc-anexo-12",
+      "code": "Anexo XII",
+      "title": "Protocolo de intervención en crisis emocionales",
+      "category": "Protocolos",
+      "description": "Orientaciones para el manejo inicial y acompañamiento frente a crisis emocionales agudas en el colegio.",
+      "url": "https://drive.google.com/file/d/1beyd6mbuV4s5kWI3WbhRgTZla5acECvV/view?usp=sharing",
+      "updatedYear": "2026",
+      "tags": [
+        "crisis",
+        "emocional",
+        "psicosocial",
+        "bienestar"
+      ]
+    },
+    {
+      "id": "doc-anexo-13",
+      "code": "Anexo XIII",
+      "title": "Protocolo ante acusaciones contra docentes o asistentes de la educación",
+      "category": "Protocolos",
+      "description": "Debido proceso, medidas preventivas y resguardo de todos los involucrados frente a reclamos o denuncias.",
+      "url": "https://drive.google.com/file/d/107HRm7JX6iA_v7RE1a1wXQJTu9taJcQB/view?usp=sharing",
+      "updatedYear": "2026",
+      "tags": [
+        "docentes",
+        "asistentes",
+        "debido proceso",
+        "denuncia"
+      ]
+    },
+    {
+      "id": "doc-anexo-14",
+      "code": "Anexo XIV",
+      "title": "Protocolo de acción para estudiantes con Trastorno del Espectro Autista (TEA)",
+      "category": "Protocolos",
+      "description": "Adecuaciones de apoyo, acompañamiento integral y trabajo colaborativo con familias en el marco de la Ley TEA.",
+      "url": "https://drive.google.com/file/d/1Mw2gLvR1XRR75JF3ddcpj1FXd6IHaido/view?usp=sharing",
+      "updatedYear": "2026",
+      "tags": [
+        "TEA",
+        "autismo",
+        "inclusión",
+        "PIE",
+        "ley tea"
+      ]
+    },
+    {
+      "id": "doc-anexo-15",
+      "code": "Anexo XV",
+      "title": "Protocolo Aula Segura (Ley 21.128)",
+      "category": "Protocolos",
+      "description": "Aplicación del procedimiento legal frente a hechos graves que afecten la convivencia y seguridad de la comunidad escolar.",
+      "url": "https://drive.google.com/file/d/1u0f3xLnAlEvcSlFa4TurhTOE6m0QAGff/view?usp=sharing",
+      "updatedYear": "2026",
+      "tags": [
+        "aula segura",
+        "ley 21128",
+        "convivencia",
+        "seguridad"
+      ]
+    },
+    {
+      "id": "doc-anexo-16",
+      "code": "Anexo XVI",
+      "title": "Regulación del uso de celular en aula (Versión base)",
+      "category": "Protocolos",
+      "description": "Normativa formativa sobre el uso responsable de dispositivos móviles durante la jornada y horas de clase.",
+      "url": "https://drive.google.com/file/d/1bIt8KBonlbZmAaH9xyf8lSrsPBVZ0qjU/view?usp=sharing",
+      "updatedYear": "2026",
+      "tags": [
+        "celular",
+        "tecnología",
+        "aula",
+        "regulación"
+      ]
+    },
+    {
+      "id": "doc-anexo-17",
+      "code": "Anexo XVII",
+      "title": "Regulación del uso de celular en aula — Actualización 2° Semestre",
+      "category": "Protocolos",
+      "description": "Actualización semestral de criterios y medidas pedagógicas para el uso de teléfonos móviles en sala.",
+      "url": "https://drive.google.com/file/d/1U7TOl0f0EVhqaEiGQLwJbVnWMDsbFsZD/view?usp=sharing",
+      "updatedYear": "2026",
+      "tags": [
+        "celular",
+        "aula",
+        "segundo semestre",
+        "normativa"
+      ]
+    },
+    {
+      "id": "doc-anexo-18",
+      "code": "Protocolo XVIII",
+      "title": "Protocolo de Prevención de Violencia Laboral 2026 (ISL)",
+      "category": "Protocolos",
+      "description": "Lineamientos de resguardo laboral y prevención de acoso o violencia en el trabajo bajo normativa vigente.",
+      "url": "https://drive.google.com/file/d/1I2biQvnHzr4eQKWOe7hx-w2u-47rpkbN/view?usp=sharing",
+      "updatedYear": "2026",
+      "tags": [
+        "violencia laboral",
+        "ISL",
+        "funcionarios",
+        "ley karin"
+      ]
+    },
+    {
+      "id": "doc-reglamento-interno",
+      "code": "RICE",
+      "title": "Reglamento Interno de Convivencia Escolar",
+      "category": "Reglamento Interno",
+      "description": "Marco normativo oficial que regula derechos, deberes, evaluación, convivencia y funcionamiento diario del establecimiento.",
+      "url": "https://web.colegiomonteverde.cl/",
+      "updatedYear": "2026",
+      "tags": [
+        "reglamento",
+        "convivencia",
+        "normas",
+        "RICE"
+      ]
+    },
+    {
+      "id": "doc-pei",
+      "code": "PEI",
+      "title": "Proyecto Educativo Institucional (PEI)",
+      "category": "Proyecto Educativo (PEI)",
+      "description": "Visión, misión, sellos educativos y principios formativos que guían el quehacer pedagógico del Colegio Monteverde.",
+      "url": "https://web.colegiomonteverde.cl/",
+      "updatedYear": "2026",
+      "tags": [
+        "PEI",
+        "misión",
+        "visión",
+        "sellos",
+        "proyecto educativo"
+      ]
+    },
+    {
+      "id": "doc-planes",
+      "code": "Planes",
+      "title": "Planes Normativos Institucionales (Gestión, Inclusión, Seguridad PISE)",
+      "category": "Planes Institucionales",
+      "description": "Plan de Gestión de Convivencia, Plan de Apoyo a la Inclusión, Plan Integral de Seguridad Escolar y Formación Ciudadana.",
+      "url": "https://web.colegiomonteverde.cl/",
+      "updatedYear": "2026",
+      "tags": [
+        "planes",
+        "PISE",
+        "inclusión",
+        "formación ciudadana",
+        "seguridad"
+      ]
+    }
+  ],
+  "supplyLists": [
+    {
+      "id": "sup-kinder",
+      "grade": "Kínder",
+      "level": "Educación Parvularia",
+      "year": "2026",
+      "includesReadingPlan": false,
+      "url": "https://web.colegiomonteverde.cl/lista-de-utiles-2026-colegio-monteverde/"
+    },
+    {
+      "id": "sup-1b",
+      "grade": "1° Básico",
+      "level": "Enseñanza Básica",
+      "year": "2026",
+      "includesReadingPlan": true,
+      "url": "https://web.colegiomonteverde.cl/lista-de-utiles-2026-colegio-monteverde/"
+    },
+    {
+      "id": "sup-2b",
+      "grade": "2° Básico",
+      "level": "Enseñanza Básica",
+      "year": "2026",
+      "includesReadingPlan": true,
+      "url": "https://web.colegiomonteverde.cl/lista-de-utiles-2026-colegio-monteverde/"
+    },
+    {
+      "id": "sup-3b",
+      "grade": "3° Básico",
+      "level": "Enseñanza Básica",
+      "year": "2026",
+      "includesReadingPlan": true,
+      "url": "https://web.colegiomonteverde.cl/lista-de-utiles-2026-colegio-monteverde/"
+    },
+    {
+      "id": "sup-4b",
+      "grade": "4° Básico",
+      "level": "Enseñanza Básica",
+      "year": "2026",
+      "includesReadingPlan": true,
+      "url": "https://web.colegiomonteverde.cl/lista-de-utiles-2026-colegio-monteverde/"
+    },
+    {
+      "id": "sup-5b",
+      "grade": "5° Básico",
+      "level": "Enseñanza Básica",
+      "year": "2026",
+      "includesReadingPlan": true,
+      "url": "https://web.colegiomonteverde.cl/lista-de-utiles-2026-colegio-monteverde/"
+    },
+    {
+      "id": "sup-6b",
+      "grade": "6° Básico",
+      "level": "Enseñanza Básica",
+      "year": "2026",
+      "includesReadingPlan": true,
+      "url": "https://web.colegiomonteverde.cl/lista-de-utiles-2026-colegio-monteverde/"
+    },
+    {
+      "id": "sup-7b",
+      "grade": "7° Básico",
+      "level": "Enseñanza Básica",
+      "year": "2026",
+      "includesReadingPlan": true,
+      "url": "https://web.colegiomonteverde.cl/lista-de-utiles-2026-colegio-monteverde/"
+    },
+    {
+      "id": "sup-8b",
+      "grade": "8° Básico",
+      "level": "Enseñanza Básica",
+      "year": "2026",
+      "includesReadingPlan": true,
+      "url": "https://web.colegiomonteverde.cl/lista-de-utiles-2026-colegio-monteverde/"
+    },
+    {
+      "id": "sup-1m",
+      "grade": "1° Medio",
+      "level": "Enseñanza Media",
+      "year": "2026",
+      "includesReadingPlan": true,
+      "url": "https://web.colegiomonteverde.cl/lista-de-utiles-2026-colegio-monteverde/"
+    },
+    {
+      "id": "sup-2m",
+      "grade": "2° Medio",
+      "level": "Enseñanza Media",
+      "year": "2026",
+      "includesReadingPlan": true,
+      "url": "https://web.colegiomonteverde.cl/lista-de-utiles-2026-colegio-monteverde/"
+    },
+    {
+      "id": "sup-3m",
+      "grade": "3° Medio",
+      "level": "Enseñanza Media",
+      "year": "2026",
+      "includesReadingPlan": true,
+      "url": "https://web.colegiomonteverde.cl/lista-de-utiles-2026-colegio-monteverde/"
+    },
+    {
+      "id": "sup-4m",
+      "grade": "4° Medio",
+      "level": "Enseñanza Media",
+      "year": "2026",
+      "includesReadingPlan": true,
+      "url": "https://web.colegiomonteverde.cl/lista-de-utiles-2026-colegio-monteverde/"
+    }
+  ],
+  "galleryPhotos": [
+    {
+      "id": "photo-1",
+      "src": "/images/Entrada.jpeg",
+      "title": "Acceso Principal",
+      "alt": "Colegio Monteverde — Acceso Principal"
+    },
+    {
+      "id": "photo-2",
+      "src": "/images/Entrada2.jpeg",
+      "title": "Ingreso al Establecimiento",
+      "alt": "Colegio Monteverde — Ingreso al Establecimiento"
+    },
+    {
+      "id": "photo-3",
+      "src": "/images/Escalera%201.jpeg",
+      "title": "Infraestructura Escolar",
+      "alt": "Colegio Monteverde — Infraestructura Escolar"
+    },
+    {
+      "id": "photo-4",
+      "src": "/images/Patio.jpeg",
+      "title": "Patio y Gimnasio Techado",
+      "alt": "Colegio Monteverde — Patio y Gimnasio Techado"
+    },
+    {
+      "id": "photo-5",
+      "src": "/images/PatioKinder.jpeg",
+      "title": "Patio Educación Parvularia",
+      "alt": "Colegio Monteverde — Patio Educación Parvularia"
+    },
+    {
+      "id": "photo-6",
+      "src": "/images/Sala.jpeg",
+      "title": "Salas de Clases",
+      "alt": "Colegio Monteverde — Salas de Clases"
     }
   ]
 }
