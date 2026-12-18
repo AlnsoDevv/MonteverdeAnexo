@@ -11,6 +11,7 @@ import { CampusBuildingIcon } from "@/components/BrandIcons";
 import { CampusImage } from "@/components/CampusImage";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import { SchoolCalendar } from "@/components/SchoolCalendar";
+import { SchoolCrest } from "@/components/SchoolCrest";
 import { getSchoolPhotos } from "@/lib/content/gallery";
 import { contentRepository, formatChileanDate } from "@/lib/content/repository";
 
@@ -38,40 +39,55 @@ export default function HomePage() {
           <div className="absolute inset-0 bg-gradient-to-r from-stone-950/92 via-stone-950/72 to-brand-950/55" />
         </div>
 
-        <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28 lg:px-8">
-          <div className="max-w-2xl space-y-6">
-            <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Educación cercana, rigurosa y comprometida con cada familia.
-            </h1>
+        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+          <div className="grid items-center gap-10 md:grid-cols-12">
+            <div className="max-w-2xl space-y-6 md:col-span-8">
+              <h1 className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+                Educación cercana, rigurosa y comprometida con cada familia.
+              </h1>
 
-            <p className="text-base leading-relaxed text-slate-200 sm:text-lg">
-              {site.tagline} Accede de forma rápida a Admisión 2027, circulares
-              oficiales, protocolos actualizados y plataforma FullCollege en
-              nuestras sedes Tagua Tagua y Caburga.
-            </p>
+              <p className="text-base leading-relaxed text-slate-200 sm:text-lg">
+                {site.tagline} Accede de forma rápida a Admisión 2027, circulares
+                oficiales, protocolos actualizados y plataforma FullCollege en
+                nuestras sedes Tagua Tagua y Caburga.
+              </p>
 
-            <div className="flex flex-wrap gap-3 pt-2">
-              <Link
-                href="/admision"
-                className="inline-flex items-center rounded-full bg-brand-600 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-950/40 hover:bg-brand-500 transition-colors"
-              >
-                <span>Proceso de Admisión 2027</span>
-              </Link>
-              <Link
-                href="/documentos"
-                className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-white/10 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/20 transition-colors"
-              >
-                <FileSearch className="h-4 w-4" aria-hidden="true" />
-                <span>Buscar Protocolos</span>
-              </Link>
-              <a
-                href={site.fullCollegeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center rounded-md border border-white/25 bg-stone-900/75 px-5 py-3.5 text-sm font-semibold text-white hover:bg-stone-900 transition-colors"
-              >
-                <span>Ir a FullCollege</span>
-              </a>
+              <div className="flex flex-wrap gap-3 pt-2">
+                <Link
+                  href="/admision"
+                  className="inline-flex items-center rounded-full bg-brand-600 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-950/40 hover:bg-brand-500 transition-colors"
+                >
+                  <span>Proceso de Admisión 2027</span>
+                </Link>
+                <Link
+                  href="/documentos"
+                  className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-white/10 px-5 py-3.5 text-sm font-semibold text-white backdrop-blur-sm hover:bg-white/20 transition-colors"
+                >
+                  <FileSearch className="h-4 w-4" aria-hidden="true" />
+                  <span>Buscar Protocolos</span>
+                </Link>
+                <a
+                  href={site.fullCollegeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center rounded-md border border-white/25 bg-stone-900/75 px-5 py-3.5 text-sm font-semibold text-white hover:bg-stone-900 transition-colors"
+                >
+                  <span>Ir a FullCollege</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="flex md:col-span-4 items-center justify-center">
+              <div className="relative flex items-center justify-center">
+                <div
+                  aria-hidden="true"
+                  className="absolute h-48 w-48 rounded-full bg-brand-700/35 blur-3xl sm:h-56 sm:w-56"
+                />
+                <SchoolCrest
+                  alt="Escudo oficial Colegio Monteverde"
+                  className="relative h-40 w-auto sm:h-48 lg:h-56 drop-shadow-[0_18px_35px_rgba(0,0,0,0.55)]"
+                />
+              </div>
             </div>
           </div>
         </div>

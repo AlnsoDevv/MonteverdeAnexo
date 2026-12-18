@@ -1,0 +1,152 @@
+{
+  "news": [
+    {
+      "id": "news-matriculas-2027",
+      "slug": "matriculas-2027",
+      "title": "Circular Informativa — Proceso de Matrículas 2027",
+      "category": "Admisión",
+      "publishedAt": "2026-11-29",
+      "featured": true,
+      "summary": "Información oficial para estudiantes nuevos (SAE) y antiguos: documentación física requerida, horarios y enlace al instructivo completo.",
+      "content": [
+        "Estimada Comunidad Educativa: ponemos a disposición de las familias la circular oficial con las indicaciones para el proceso de Matrículas 2027 en Colegio Monteverde.",
+        "Para estudiantes nuevos asignados mediante el Sistema de Admisión Escolar (SAE), es indispensable presentar la documentación física completa el día correspondiente para agilizar la atención.",
+        "Ante cualquier duda administrativa o sobre certificados de mensualidad, las familias pueden comunicarse con Secretaría o escribir a mensualidades@colegiomonteverde.cl."
+      ],
+      "highlights": [
+        "Certificado Alumno Prioritario 2027 (si aplica)",
+        "Certificado de Nacimiento y copias de Cédula de Identidad (estudiante y apoderado)",
+        "Certificado Anual de Estudios 2026 o últimas notas",
+        "Aporte Centro General de Padres: $15.000 en efectivo al momento de matricular"
+      ],
+      "externalDocumentUrl": "https://drive.google.com/file/d/1BusiVRtrxC4DYipxrlSlcZce6dJdJP78/view?usp=sharing",
+      "externalDocumentLabel": "Descargar Circular de Matrículas 2027 (Google Drive)"
+    },
+    {
+      "id": "news-petitorio-2026",
+      "slug": "acta-resolucion-petitorio-estudiantes-2026",
+      "title": "Circular Informativa — Acta de Resolución al Petitorio de Estudiantes",
+      "category": "Circular",
+      "publishedAt": "2026-05-19",
+      "featured": true,
+      "summary": "Publicación oficial del acta de acuerdos y resolución frente al petitorio presentado por la comunidad estudiantil.",
+      "content": [
+        "Informamos a padres, apoderados, estudiantes y funcionarios que se encuentra disponible el Acta de Resolución al Petitorio de Estudiantes correspondiente al primer semestre 2026.",
+        "El documento detalla los compromisos institucionales, plazos de seguimiento y mesas de trabajo acordadas junto a los representantes estudiantiles."
+      ],
+      "highlights": [
+        "Acuerdos de convivencia e infraestructura escolar",
+        "Seguimiento conjunto entre Dirección y representantes estudiantiles"
+      ]
+    },
+    {
+      "id": "news-gratuidad-2026",
+      "slug": "comunicado-gratuidad-2026",
+      "title": "Comunicado Importante — Información sobre Gratuidad 2026",
+      "category": "Circular",
+      "publishedAt": "2026-05-06",
+      "featured": true,
+      "summary": "Comunicado oficial de la Fundación Educacional Monteverde dirigido a padres y apoderados respecto al proceso de Gratuidad 2026.",
+      "content": [
+        "Estimados padres y apoderados: compartimos el comunicado oficial sobre el estado y alcance de la Gratuidad para el periodo escolar 2026.",
+        "Invitamos a las familias a revisar periódicamente los canales oficiales del colegio y mantener actualizados sus datos de contacto en FullCollege para recibir novedades oportunas."
+      ]
+    },
+    {
+      "id": "news-cuenta-publica-2025",
+      "slug": "cuenta-publica-2025",
+      "title": "Cuenta Pública correspondiente al año 2025",
+      "category": "Noticia",
+      "publishedAt": "2026-03-31",
+      "featured": false,
+      "summary": "Revisa la gestión integral 2025: resultados académicos, área psicosocial, convivencia escolar, gestión financiera y Centro General de Padres.",
+      "content": [
+        "En cumplimiento con nuestro compromiso de transparencia con la comunidad educativa, publicamos la Cuenta Pública correspondiente al año escolar 2025.",
+        "El informe reúne los avances del Área Académica, Convivencia Escolar, Área Psicosocial, Informe CAM 2025, Resultados Financieros y la cuenta del Centro General de Padres 2025–2026."
+      ],
+      "highlights": [
+        "Resultados Académicos 2025",
+        "Gestión del Área Psicosocial y Convivencia Escolar",
+        "Informe CAM 2025 y Resultados Financieros",
+        "Cuenta Centro General de Padres 2025–2026"
+      ]
+    },
+    {
+      "id": "news-inicio-clases-2026",
+      "slug": "inicio-de-clases-2026",
+      "title": "Inicio de Clases 2026 — Horarios y Uniforme",
+      "category": "Noticia",
+      "publishedAt": "2026-02-12",
+      "featured": false,
+      "summary": "Información de retorno a clases en ambas sedes (Tagua Tagua y Caburga), horarios de la primera semana y uso de uniforme oficial.",
+      "content": [
+        "Damos la bienvenida al año escolar 2026 en nuestras sedes Tagua Tagua y Caburga. El inicio de clases se fijó para el miércoles 25 de febrero.",
+        "Durante los primeros días (hasta el 27 de febrero), los estudiantes contaron con horarios de adaptación: Jornada Mañana de 08:00 a 12:15 hrs, Jornada Tarde de 14:00 a 18:15 hrs y Kínder de 08:30 a 11:00 hrs.",
+        "Se recuerda a toda la comunidad el uso de uniforme tradicional o buzo oficial del Colegio Monteverde."
+      ]
+    },
+    {
+      "id": "news-lista-utiles-2026",
+      "slug": "lista-de-utiles-2026",
+      "title": "Lista de Útiles Escolares y Plan Lector 2026",
+      "category": "Comunidad",
+      "publishedAt": "2026-01-13",
+      "featured": false,
+      "summary": "Listado oficial de materiales escolares y lecturas complementarias desde Kínder hasta 4° Medio.",
+      "content": [
+        "Se encuentran publicadas las listas de útiles escolares y el Plan Lector 2026 para todos los niveles educativos, desde Kínder hasta 4° Medio.",
+        "Recomendamos etiquetar todos los materiales y prendas del uniforme con el nombre y curso del estudiante para facilitar su resguardo."
+      ]
+    }
+  ],
+  "calendarEvents": [
+    {
+      "id": "cal-1",
+      "month": "Febrero",
+      "dayLabel": "25 Feb",
+      "title": "Inicio de Clases — Ambas Sedes",
+      "description": "Retorno escolar en Sede Tagua Tagua y Sede Caburga.",
+      "category": "Académico"
+    },
+    {
+      "id": "cal-2",
+      "month": "Marzo",
+      "dayLabel": "31 Mar",
+      "title": "Cuenta Pública Institucional",
+      "description": "Presentación de resultados académicos, financieros, convivencia escolar y área psicosocial.",
+      "category": "Comunidad"
+    },
+    {
+      "id": "cal-3",
+      "month": "Junio",
+      "dayLabel": "22 Jun",
+      "title": "Inicio Vacaciones de Invierno",
+      "description": "Receso escolar de mitad de año según calendario oficial del Ministerio de Educación.",
+      "category": "Vacaciones"
+    },
+    {
+      "id": "cal-4",
+      "month": "Agosto",
+      "dayLabel": "Ago",
+      "title": "Periodo Principal de Postulación SAE",
+      "description": "Postulación online para familias nuevas interesadas en ingresar a Colegio Monteverde.",
+      "category": "Admisión"
+    },
+    {
+      "id": "cal-5",
+      "month": "Septiembre",
+      "dayLabel": "14–18 Sep",
+      "title": "Semana de Fiestas Patrias",
+      "description": "Actividades comunitarias de chilenidad y receso de Fiestas Patrias.",
+      "category": "Comunidad"
+    },
+    {
+      "id": "cal-6",
+      "month": "Diciembre",
+      "dayLabel": "Dic",
+      "title": "Cierre de Año Escolar y Matrículas 2027",
+      "description": "Proceso presencial de matrículas para estudiantes nuevos (SAE) y antiguos.",
+      "category": "Admisión"
+    }
+  ]
+}

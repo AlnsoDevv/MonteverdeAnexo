@@ -589,7 +589,7 @@ export const SCHOOL_CALENDAR_EVENTS: CalendarEvent[] = [
     dayLabel: "25 Feb",
     title: "Inicio de Clases — Ambas Sedes",
     description:
-      "Retorno escolar en Sede Tagua Tagua y Sede Caburga con jornadas de adaptación inicial.",
+      "Retorno escolar en Sede Tagua Tagua y Sede Caburga.",
     category: "Académico",
   },
   {

@@ -61,6 +61,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/comunidad" className="hover:text-white transition-colors">
+                  Comunidad Escolar y Profesores
+                </Link>
+              </li>
+              <li>
                 <Link href="/admision" className="hover:text-white transition-colors">
                   Admisión y Matrículas 2027
                 </Link>
