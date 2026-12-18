@@ -4,6 +4,7 @@ import { BankAccountCard } from "@/components/BankAccountCard";
 import { CampusBuildingIcon } from "@/components/BrandIcons";
 import { ContactForm } from "@/components/ContactForm";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { LeadershipDirectory } from "@/components/LeadershipDirectory";
 import { contentRepository } from "@/lib/content/repository";
 
 export const metadata: Metadata = {
@@ -17,6 +18,7 @@ export default function ContactoPage() {
   const campuses = contentRepository.getCampuses();
   const bankAccount = contentRepository.getBankAccount();
   const faqs = contentRepository.getFaqs();
+  const directivos = contentRepository.getDirectivos();
   const mainCampus = campuses[0];
 
   return (
@@ -107,6 +109,11 @@ export default function ContactoPage() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* Equipo Directivo */}
+        <div id="directivos" className="scroll-mt-24 border-t border-slate-200 pt-12">
+          <LeadershipDirectory items={directivos} />
         </div>
 
         {/* Formulario + Mapa */}

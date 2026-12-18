@@ -9,6 +9,7 @@ import {
   IntegralGrowthIcon,
 } from "@/components/BrandIcons";
 import { CampusImage } from "@/components/CampusImage";
+import { LeadershipDirectory } from "@/components/LeadershipDirectory";
 import { getSchoolPhotos } from "@/lib/content/gallery";
 import { contentRepository } from "@/lib/content/repository";
 
@@ -47,6 +48,7 @@ const PILLARS = [
 
 export default function ColegioPage() {
   const campuses = contentRepository.getCampuses();
+  const directivos = contentRepository.getDirectivos();
   const schoolPhotos = getSchoolPhotos();
   const featuredPhoto = schoolPhotos[1] ?? schoolPhotos[0];
 
@@ -138,6 +140,16 @@ export default function ColegioPage() {
               </div>
             );
           })}
+        </div>
+      </section>
+
+      {/* Equipo Directivo */}
+      <section
+        id="directivos"
+        className="scroll-mt-24 border-t border-slate-200 bg-surface-50 py-16"
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <LeadershipDirectory items={directivos} />
         </div>
       </section>
 

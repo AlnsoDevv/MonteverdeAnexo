@@ -5,6 +5,7 @@ import type {
   CalendarEvent,
   CampusLocation,
   CommunityPost,
+  DirectorContact,
   FaqItem,
   InstitutionalDocument,
   NewsItem,
@@ -745,5 +746,55 @@ export const SUPPLY_LISTS: SupplyListItem[] = [
     year: "2026",
     includesReadingPlan: true,
     url: UTILES_BASE_URL,
+  },
+];
+
+export const DIRECTIVOS: DirectorContact[] = [
+  {
+    id: "dir-gladys",
+    name: "Gladys Castillo Aravena",
+    role: "Directora Académica",
+    initials: "GC",
+  },
+  {
+    id: "dir-luis",
+    name: "Luis Mella Barrera",
+    role: "Director Administrativo",
+    initials: "LM",
+  },
+  {
+    id: "dir-marcela-mella",
+    name: "Marcela Mella Castillo",
+    role: "Subdirectora Académica",
+    initials: "MM",
+    email: "marcelamella@colegiomonteverde.cl",
+  },
+  {
+    id: "dir-jaime",
+    name: "Jaime Santander Pereira",
+    role: "Subdirector Administrativo",
+    initials: "JS",
+    email: "jaimesantander@colegiomonteverde.cl",
+  },
+  {
+    id: "dir-marcela-maldonado",
+    name: "Marcela Maldonado Contreras",
+    role: "Jefa UTP",
+    initials: "MM",
+    email: "marcelamaldonado@colegiomonteverde.cl",
+  },
+  {
+    id: "dir-oscar",
+    name: "Óscar Cantillano Campos",
+    role: "Inspector General",
+    initials: "OC",
+    email: "oscarcantillano@colegiomonteverde.cl",
+  },
+  {
+    id: "dir-marcela-mardones",
+    name: "Marcela Mardones Mardones",
+    role: "Encargada Convivencia Escolar Sede Caburga",
+    initials: "MM",
+    email: "marcelamardones@colegiomonteverde.cl",
   },
 ];

@@ -36,6 +36,11 @@ const NAV_LINKS: NavItem[] = [
         description: "Pilares académicos y de convivencia",
       },
       {
+        href: "/colegio#directivos",
+        label: "Equipo Directivo",
+        description: "Dirección, Subdirección, UTP e Inspectoría",
+      },
+      {
         href: "/colegio#sedes",
         label: "Nuestras Sedes",
         description: "Sede Tagua Tagua y Sede Caburga",
@@ -113,6 +118,11 @@ const NAV_LINKS: NavItem[] = [
         href: "/contacto#sedes",
         label: "Sedes y Teléfonos",
         description: "Horarios y números clicables",
+      },
+      {
+        href: "/contacto#directivos",
+        label: "Contactos de Directivos",
+        description: "Correos oficiales del Equipo Directivo",
       },
       {
         href: "/contacto#formulario",

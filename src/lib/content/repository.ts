@@ -5,6 +5,7 @@ import {
   BANK_ACCOUNT,
   CAMPUSES,
   COMMUNITY_POSTS,
+  DIRECTIVOS,
   DOCUMENTS,
   FAQ_ITEMS,
   NEWS_ITEMS,
@@ -19,6 +20,7 @@ import type {
   CalendarEvent,
   CampusLocation,
   CommunityPost,
+  DirectorContact,
   FaqItem,
   InstitutionalDocument,
   NewsItem,
@@ -48,6 +50,7 @@ export const contentRepository = {
   getFaqs: (): FaqItem[] => FAQ_ITEMS,
   getCalendarEvents: (): CalendarEvent[] => SCHOOL_CALENDAR_EVENTS,
   getSupplyLists: (): SupplyListItem[] => SUPPLY_LISTS,
+  getDirectivos: (): DirectorContact[] => DIRECTIVOS,
 };
 
 export function formatChileanDate(isoDate: string): string {
