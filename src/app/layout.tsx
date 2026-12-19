@@ -103,7 +103,9 @@ export default function RootLayout({
       <body className="flex min-h-screen flex-col font-sans font-medium">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(schoolJsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(schoolJsonLd).replace(/</g, "\\u003c"),
+          }}
         />
         <a
           href="#contenido-principal"

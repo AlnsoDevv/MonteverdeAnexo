@@ -115,6 +115,7 @@ export function AdminDashboard() {
   const [galleryPhotos, setGalleryPhotos] = useState<StoredGalleryPhoto[]>([]);
 
   const [storageMode, setStorageMode] = useState<string>("local");
+  const [contentLoaded, setContentLoaded] = useState(false);
   const [hasUnsavedChanges, setHasUnsavedChanges] = useState(false);
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<{
@@ -174,8 +175,16 @@ export function AdminDashboard() {
   const [uploadingPdf, setUploadingPdf] = useState(false);
 
   const loadContent = async () => {
-    const res = await fetch("/api/admin/content", { cache: "no-store" });
-    if (res.ok) {
+    try {
+      const res = await fetch("/api/admin/content", { cache: "no-store" });
+      if (!res.ok) {
+        setContentLoaded(false);
+        setFeedback({
+          type: "error",
+          text: "No se pudo cargar el contenido actual. Recarga la página antes de guardar cambios.",
+        });
+        return;
+      }
       const data = (await res.json()) as {
         news: NewsItem[];
         calendarEvents: CalendarEvent[];
@@ -190,7 +199,14 @@ export function AdminDashboard() {
       setSupplyLists(data.supplyLists);
       setGalleryPhotos(data.galleryPhotos);
       setStorageMode(data.storageMode);
+      setContentLoaded(true);
       setHasUnsavedChanges(false);
+    } catch {
+      setContentLoaded(false);
+      setFeedback({
+        type: "error",
+        text: "Error de conexión al cargar el contenido. Recarga la página antes de guardar.",
+      });
     }
   };
 
@@ -236,10 +252,18 @@ export function AdminDashboard() {
   const handleLogout = async () => {
     await fetch("/api/admin/auth", { method: "DELETE" });
     setAuthenticated(false);
+    setContentLoaded(false);
     setFeedback(null);
   };
 
   const handleSaveAll = async () => {
+    if (!contentLoaded) {
+      setFeedback({
+        type: "error",
+        text: "No se puede guardar porque el contenido inicial no se cargó correctamente.",
+      });
+      return;
+    }
     setSaving(true);
     setFeedback(null);
     try {
@@ -623,6 +647,7 @@ export function AdminDashboard() {
                 <input
                   id="admin-password"
                   type="password"
+                  autoComplete="current-password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -669,7 +694,7 @@ export function AdminDashboard() {
           <button
             type="button"
             onClick={handleSaveAll}
-            disabled={saving || !hasUnsavedChanges}
+            disabled={saving || !hasUnsavedChanges || !contentLoaded}
             className="inline-flex items-center gap-2 rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-800 disabled:cursor-not-allowed disabled:opacity-50 transition-colors"
           >
             <Save className="h-4 w-4" aria-hidden="true" />
@@ -717,10 +742,8 @@ export function AdminDashboard() {
 
       {storageMode === "demo-readonly" && (
         <div className="rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-950">
-          <strong>Modo vista previa en Vercel:</strong> para guardar cambios
-          permanentemente sin base de datos, agrega las variables{" "}
-          <code>GITHUB_TOKEN</code>, <code>GITHUB_OWNER</code> y{" "}
-          <code>GITHUB_REPO</code> en Vercel.
+          <strong>Modo solo lectura:</strong> el almacenamiento persistente de
+          cambios no está habilitado en este entorno.
         </div>
       )}
 
@@ -1670,15 +1693,20 @@ export function AdminDashboard() {
                 </div>
               </div>
 
-              {photoSrc && (
-                <div className="max-w-xs overflow-hidden rounded-md border border-slate-200 bg-slate-100">
-                  <img
-                    src={photoSrc}
-                    alt={photoTitle || "Vista previa"}
-                    className="aspect-[4/3] w-full object-cover"
-                  />
-                </div>
-              )}
+              {photoSrc &&
+                ((photoSrc.startsWith("/") &&
+                  !photoSrc.startsWith("//") &&
+                  !photoSrc.includes("\\")) ||
+                  photoSrc.startsWith("https://") ||
+                  photoSrc.startsWith("http://")) && (
+                  <div className="max-w-xs overflow-hidden rounded-md border border-slate-200 bg-slate-100">
+                    <img
+                      src={photoSrc}
+                      alt={photoTitle || "Vista previa"}
+                      className="aspect-[4/3] w-full object-cover"
+                    />
+                  </div>
+                )}
 
               <div className="flex gap-3">
                 <button

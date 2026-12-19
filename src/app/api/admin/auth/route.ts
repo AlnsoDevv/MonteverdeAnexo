@@ -3,7 +3,9 @@ import {
   ADMIN_COOKIE_NAME,
   createSessionToken,
   getExpectedAdminPassword,
+  hasJsonContentType,
   isAdminAuthenticated,
+  isSameOriginRequest,
   verifyPassword,
 } from "@/lib/admin/session";
 
@@ -11,12 +13,30 @@ export const runtime = "nodejs";
 
 const MAX_ATTEMPTS = 5;
 const WINDOW_MS = 15 * 60 * 1000; // 15 minutos
+const MAX_TRACKED_IPS = 1000;
 const failedAttempts = new Map<string, { count: number; resetAt: number }>();
 
 function getClientIp(request: Request): string {
+  const vercelForwarded = request.headers.get("x-vercel-forwarded-for");
+  if (vercelForwarded) return vercelForwarded.split(",")[0].trim();
+  const realIp = request.headers.get("x-real-ip");
+  if (realIp) return realIp.trim();
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) return forwarded.split(",")[0].trim();
-  return request.headers.get("x-real-ip") ?? "unknown";
+  return "unknown";
+}
+
+function pruneExpiredAttempts(now: number): void {
+  for (const [key, value] of failedAttempts) {
+    if (now > value.resetAt) {
+      failedAttempts.delete(key);
+    }
+  }
+  while (failedAttempts.size >= MAX_TRACKED_IPS) {
+    const oldestKey = failedAttempts.keys().next().value;
+    if (!oldestKey) break;
+    failedAttempts.delete(oldestKey);
+  }
 }
 
 function isRateLimited(ip: string): boolean {
@@ -31,6 +51,9 @@ function isRateLimited(ip: string): boolean {
 
 function recordFailure(ip: string): void {
   const now = Date.now();
+  if (failedAttempts.size >= MAX_TRACKED_IPS) {
+    pruneExpiredAttempts(now);
+  }
   const record = failedAttempts.get(ip);
   if (!record || now > record.resetAt) {
     failedAttempts.set(ip, { count: 1, resetAt: now + WINDOW_MS });
@@ -48,6 +71,16 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json({ error: "Origen no permitido." }, { status: 403 });
+  }
+  if (!hasJsonContentType(request)) {
+    return NextResponse.json(
+      { error: "Tipo de contenido no permitido." },
+      { status: 415 }
+    );
+  }
+
   const ip = getClientIp(request);
   if (isRateLimited(ip)) {
     return NextResponse.json(
@@ -94,7 +127,7 @@ export async function POST(request: Request) {
     name: ADMIN_COOKIE_NAME,
     value: token,
     httpOnly: true,
-    sameSite: "lax",
+    sameSite: "strict",
     secure: process.env.NODE_ENV === "production",
     path: "/",
     maxAge: 60 * 60 * 8,
@@ -102,13 +135,16 @@ export async function POST(request: Request) {
   return response;
 }
 
-export async function DELETE() {
+export async function DELETE(request: Request) {
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json({ error: "Origen no permitido." }, { status: 403 });
+  }
   const response = NextResponse.json({ authenticated: false });
   response.cookies.set({
     name: ADMIN_COOKIE_NAME,
     value: "",
     httpOnly: true,
-    sameSite: "lax",
+    sameSite: "strict",
     secure: process.env.NODE_ENV === "production",
     path: "/",
     maxAge: 0,

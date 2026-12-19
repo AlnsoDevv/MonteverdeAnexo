@@ -110,12 +110,31 @@ export function formatChileanDate(isoDate: string): string {
 
 /**
  * Convierte enlaces de vista de Google Drive (/file/d/ID/view) en descarga directa de PDF,
- * y mantiene intactas las rutas locales (/docs/...) y otros enlaces directos.
+ * valida que el protocolo sea seguro en render, y mantiene intactas las rutas locales (/docs/...).
  */
 export function toPdfDownloadUrl(url: string): string {
-  const match = url.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
-  if (match && match[1]) {
-    return `https://drive.google.com/uc?export=download&id=${match[1]}`;
+  const trimmed = url.trim();
+  if (
+    trimmed.startsWith("/") &&
+    !trimmed.startsWith("//") &&
+    !trimmed.includes("\\")
+  ) {
+    return trimmed;
   }
-  return url;
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+      return "#";
+    }
+    if (parsed.hostname.toLowerCase() === "drive.google.com") {
+      const match = parsed.pathname.match(/^\/file\/d\/([a-zA-Z0-9_-]+)/);
+      if (match && match[1]) {
+        return `https://drive.google.com/uc?export=download&id=${encodeURIComponent(match[1])}`;
+      }
+    }
+    return parsed.toString();
+  } catch {
+    return "#";
+  }
 }

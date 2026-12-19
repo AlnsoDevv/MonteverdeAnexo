@@ -2,7 +2,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
-import { isAdminAuthenticated } from "@/lib/admin/session";
+import {
+  hasJsonContentType,
+  isAdminAuthenticated,
+  isSameOriginRequest,
+} from "@/lib/admin/session";
 import { getSchoolPhotos } from "@/lib/content/gallery";
 import {
   contentRepository,
@@ -22,6 +26,9 @@ import type {
 export const runtime = "nodejs";
 
 const STORE_RELATIVE_PATH = "src/lib/content/cms-store.json";
+const MAX_BODY_BYTES = 512 * 1024; // 512 KB
+const MAX_ITEMS_PER_COLLECTION = 300;
+const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 function hasGitHubStorage(): boolean {
   return Boolean(
@@ -38,7 +45,14 @@ function getStorageMode(): "github" | "local" | "demo-readonly" {
 }
 
 function isSafeUrl(url: string, allowRelative = false): boolean {
-  if (allowRelative && url.startsWith("/") && !url.startsWith("//")) return true;
+  if (
+    allowRelative &&
+    url.startsWith("/") &&
+    !url.startsWith("//") &&
+    !url.includes("\\")
+  ) {
+    return true;
+  }
   try {
     const parsed = new URL(url);
     return parsed.protocol === "https:" || parsed.protocol === "http:";
@@ -74,13 +88,20 @@ const VALID_SCHOOL_LEVELS = new Set<SchoolLevel>([
   "Enseñanza Media",
 ]);
 
-function asString(value: unknown): string {
-  return typeof value === "string" ? value : "";
+function asString(value: unknown, maxLen = 2000): string {
+  return typeof value === "string" ? value.slice(0, maxLen) : "";
 }
 
-function asStringArray(value: unknown): string[] {
+function asStringArray(
+  value: unknown,
+  maxItems = 50,
+  maxLen = 2000
+): string[] {
   return Array.isArray(value)
-    ? value.filter((v): v is string => typeof v === "string")
+    ? value
+        .filter((v): v is string => typeof v === "string")
+        .slice(0, maxItems)
+        .map((s) => s.slice(0, maxLen))
     : [];
 }
 
@@ -167,8 +188,8 @@ function sanitizeGalleryPhoto(photo: StoredGalleryPhoto): StoredGalleryPhoto {
 
 async function saveToGitHub(jsonContent: string): Promise<void> {
   const token = process.env.GITHUB_TOKEN!;
-  const owner = process.env.GITHUB_OWNER!;
-  const repo = process.env.GITHUB_REPO!;
+  const owner = encodeURIComponent(process.env.GITHUB_OWNER!);
+  const repo = encodeURIComponent(process.env.GITHUB_REPO!);
   const branch = process.env.GITHUB_BRANCH || "main";
   const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${STORE_RELATIVE_PATH}`;
 
@@ -182,10 +203,11 @@ async function saveToGitHub(jsonContent: string): Promise<void> {
   const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
     headers,
     cache: "no-store",
+    signal: AbortSignal.timeout(15_000),
   });
 
   if (!getRes.ok) {
-    throw new Error(`No se pudo leer el archivo en GitHub (${getRes.status}).`);
+    throw new Error(`GitHub read failed (${getRes.status})`);
   }
 
   const currentFile = (await getRes.json()) as { sha?: string };
@@ -198,10 +220,11 @@ async function saveToGitHub(jsonContent: string): Promise<void> {
       sha: currentFile.sha,
       branch,
     }),
+    signal: AbortSignal.timeout(15_000),
   });
 
   if (!putRes.ok) {
-    throw new Error(`No se pudo guardar en GitHub (${putRes.status}).`);
+    throw new Error(`GitHub write failed (${putRes.status})`);
   }
 }
 
@@ -235,8 +258,31 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
+  if (!isSameOriginRequest(request)) {
+    return NextResponse.json({ error: "Origen no permitido." }, { status: 403 });
+  }
+  if (!hasJsonContentType(request)) {
+    return NextResponse.json(
+      { error: "Tipo de contenido no permitido." },
+      { status: 415 }
+    );
+  }
   if (!(await isAdminAuthenticated())) {
     return NextResponse.json({ error: "No autorizado." }, { status: 401 });
+  }
+
+  let rawText: string;
+  try {
+    rawText = await request.text();
+  } catch {
+    return NextResponse.json({ error: "Solicitud inválida." }, { status: 400 });
+  }
+
+  if (Buffer.byteLength(rawText, "utf-8") > MAX_BODY_BYTES) {
+    return NextResponse.json(
+      { error: "El contenido supera el tamaño máximo permitido." },
+      { status: 413 }
+    );
   }
 
   let body: {
@@ -248,7 +294,7 @@ export async function POST(request: Request) {
   };
 
   try {
-    body = (await request.json()) as typeof body;
+    body = JSON.parse(rawText) as typeof body;
   } catch {
     return NextResponse.json({ error: "JSON inválido." }, { status: 400 });
   }
@@ -263,6 +309,11 @@ export async function POST(request: Request) {
     !Array.isArray(body.documents) ||
     !Array.isArray(body.supplyLists) ||
     !Array.isArray(body.galleryPhotos) ||
+    body.news.length > MAX_ITEMS_PER_COLLECTION ||
+    body.calendarEvents.length > MAX_ITEMS_PER_COLLECTION ||
+    body.documents.length > MAX_ITEMS_PER_COLLECTION ||
+    body.supplyLists.length > MAX_ITEMS_PER_COLLECTION ||
+    body.galleryPhotos.length > MAX_ITEMS_PER_COLLECTION ||
     !body.news.every(isObject) ||
     !body.calendarEvents.every(isObject) ||
     !body.documents.every(isObject) ||
@@ -279,6 +330,12 @@ export async function POST(request: Request) {
     if (!item.title?.trim() || !item.slug?.trim() || !item.summary?.trim()) {
       return NextResponse.json(
         { error: "Todas las circulares deben tener título y resumen." },
+        { status: 400 }
+      );
+    }
+    if (!SLUG_PATTERN.test(item.slug.trim())) {
+      return NextResponse.json(
+        { error: `El identificador (slug) de "${item.title}" contiene caracteres no válidos.` },
         { status: 400 }
       );
     }
@@ -376,13 +433,15 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "En Vercel falta configurar GITHUB_TOKEN, GITHUB_OWNER y GITHUB_REPO para guardar cambios sin base de datos.",
+          "El almacenamiento de contenidos no está habilitado en este entorno.",
       },
       { status: 503 }
     );
   } catch (err) {
-    const message =
-      err instanceof Error ? err.message : "Error al guardar cambios.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    console.error("[admin/content] Error al guardar cambios:", err);
+    return NextResponse.json(
+      { error: "No se pudieron guardar los cambios. Intenta nuevamente." },
+      { status: 500 }
+    );
   }
 }
