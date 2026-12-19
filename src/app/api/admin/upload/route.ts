@@ -5,11 +5,11 @@ import { isAdminAuthenticated } from "@/lib/admin/session";
 
 export const runtime = "nodejs";
 
-const ALLOWED_IMAGE_TYPES: Record<string, string> = {
-  "image/jpeg": ".jpg",
-  "image/png": ".png",
-  "image/webp": ".webp",
-};
+const ALLOWED_IMAGE_TYPES = new Map<string, string>([
+  ["image/jpeg", ".jpg"],
+  ["image/png", ".png"],
+  ["image/webp", ".webp"],
+]);
 
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024; // 4 MB
 const MAX_PDF_BYTES = 10 * 1024 * 1024; // 10 MB
@@ -91,7 +91,7 @@ export async function POST(request: Request) {
   const isPdf =
     file.type === "application/pdf" ||
     file.name.toLowerCase().endsWith(".pdf");
-  const imageExt = ALLOWED_IMAGE_TYPES[file.type];
+  const imageExt = ALLOWED_IMAGE_TYPES.get(file.type);
 
   if (!isPdf && !imageExt) {
     return NextResponse.json(

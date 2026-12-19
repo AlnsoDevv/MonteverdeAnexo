@@ -41,9 +41,8 @@ function recordFailure(ip: string): void {
 
 export async function GET() {
   const authenticated = await isAdminAuthenticated();
-  const passwordConfigured = getExpectedAdminPassword() !== null;
   return NextResponse.json(
-    { authenticated, passwordConfigured },
+    { authenticated },
     { headers: { "Cache-Control": "no-store" } }
   );
 }
@@ -65,7 +64,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "El panel aún no tiene contraseña configurada en producción (falta la variable ADMIN_PASSWORD en Vercel).",
+          "El acceso de administración no está disponible en este momento.",
       },
       { status: 503 }
     );
